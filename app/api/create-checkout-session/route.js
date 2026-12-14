@@ -29,7 +29,8 @@ export async function POST(req) {
       email.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       primaryGuestName.length < 2 ||
-      primaryGuestName.length > 100
+      primaryGuestName.length > 100 ||
+      !/^[\p{L}\p{M} ]+$/u.test(primaryGuestName)
     ) {
       return Response.json({ error: "Enter the primary guest name and a valid payment email." }, { status: 400 });
     }
