@@ -2,6 +2,7 @@
 .fields.booking-contact-fields .field{width:100%;text-align:left}
 .fields.booking-contact-fields .field-error{display:block;margin-top:-18px;font-size:12px;line-height:1.4;color:#963b29}
 .fields.booking-contact-fields .field-error:empty{display:none}
+.datepicker-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--muted);text-align:left}
 .order-lookup-dialog{width:min(540px,calc(100vw - 28px));max-height:min(90vh,820px);padding:0;border:0;border-radius:24px;background:#faf8f3;color:#171715;box-shadow:0 28px 90px rgba(20,18,15,.28);overflow:auto}
 .order-lookup-dialog::backdrop{background:rgba(23,23,21,.52);backdrop-filter:blur(3px)}
 .order-lookup-panel{position:relative;padding:34px clamp(22px,5vw,42px) 38px}
