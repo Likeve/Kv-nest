@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Manrope:wght@400;600;700&display=swap');
+/* Hero proportions and palette from Figma Frame 407:10. */
+#kv-nest .header{background:#f3f1ec;border-bottom:0;backdrop-filter:none}
+#kv-nest .nav{padding:16px 32px;gap:24px}
+#kv-nest .navlinks{gap:24px;font-size:12px;color:#32261a}
+#kv-nest .nav .btn{background:#fff;color:#32261a;border:0;border-radius:10px}
+#kv-nest .hero{background:#f3f1ec;min-height:730px;color:#32261a}
+#kv-nest .hero:before{display:none}
+#kv-nest .hero-grid{width:calc(100% - 64px);max-width:1200px;min-height:730px;padding:24px 0 64px;grid-template-columns:.86fr 1fr;gap:32px}
+#kv-nest .hero-copy{padding:0;align-self:center}
+#kv-nest .hero-mantra{color:#5A2924;font-family:'DM Mono',monospace;font-size:14px;font-style:normal;font-weight:500;line-height:22px;letter-spacing:normal;text-transform:none;align-items:center;gap:8px;margin:0 0 32px}
+#kv-nest .hero-mantra .dot{width:6px;height:6px;background:#825d33}
+#kv-nest .hero-copy h1{font-family:'Bodoni 72','Bodoni MT',Didot,serif;font-size:48px;line-height:56px;letter-spacing:0;font-style:normal;font-weight:700;color:#32261a;max-width:530px}
+#kv-nest .hero-title-accent{color:#825d33}
+#kv-nest .hero-copy p{font-family:Manrope,sans-serif;font-size:16px;line-height:28px;letter-spacing:.32px;font-style:normal;font-weight:400;color:#615842;margin-top:28px;max-width:530px}
+#kv-nest .hero-copy p strong{font-weight:700;color:#32261a}
+#kv-nest .hero-book,#kv-nest .hero-meta,#kv-nest .hero-caption,#kv-nest .hero-art,#kv-nest .scroll-hint{display:none}
+#kv-nest .main-photo{aspect-ratio:4/3;border-radius:16px}
+#kv-nest .expand{z-index:2;width:auto;height:40px;padding:8px 12px;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-size:12px;font-style:normal;font-weight:600;line-height:24px;letter-spacing:normal;bottom:12px;right:12px;background:#fff;color:#5A2924;backdrop-filter:blur(2px)}
+#kv-nest .photo-grid-icon{display:block;width:16px;height:16px;flex:none;fill:currentColor;stroke:none}
+#kv-nest .thumbs{overflow:hidden;margin-top:14px}
+#kv-nest .thumb{aspect-ratio:4/3;opacity:1;border:0;border-radius:12px}
+#kv-nest .thumb.active{box-shadow:none}#kv-nest .thumb.active::after{content:"";position:absolute;inset:0;border:2px solid #825d33;border-radius:inherit;pointer-events:none;z-index:2}
+#kv-nest .thumb span{display:none}
+@media(max-width:1000px){#kv-nest .hero-copy h1{font-size:36px}#kv-nest .navlinks{gap:12px}#kv-nest .hero,#kv-nest .hero-grid{min-height:640px}}
+@media(max-width:760px){#kv-nest .nav{padding:18px 20px}#kv-nest .hero{min-height:0}#kv-nest .hero-grid{width:calc(100% - 40px);grid-template-columns:1fr;min-height:0;padding:36px 0 48px;gap:32px}#kv-nest .hero-copy h1{font-size:clamp(30px,7vw,42px)}#kv-nest .hero-mantra{margin-bottom:20px}#kv-nest .hero-copy p{font-size:14px;margin-top:20px}#kv-nest .thumbs-track{gap:12px}#kv-nest .thumb{border-radius:8px}}
+
+/* Leave room for the language switch and both mobile navigation controls. */
+@media(max-width:520px){
+  #kv-nest .nav{gap:8px;padding-inline:16px}
+  #kv-nest .nav .lang-btn{padding-inline:4px}
+  #kv-nest .mobile .nav-book{gap:4px;padding-inline:12px;font-size:12px}
+  #kv-nest .mobile .btn{padding:10px}
+}

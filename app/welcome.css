@@ -1,0 +1,23 @@
+#kv-nest .welcome-section{padding:72px 0;background:#f6f5f1}
+#kv-nest .welcome-grid{display:grid;grid-template-columns:472fr 696fr;gap:32px;align-items:center}
+#kv-nest .welcome-photo{width:100%;height:auto;aspect-ratio:472/662;object-fit:cover;object-position:center;border-radius:16px}
+#kv-nest .welcome-copy{min-width:0}
+#kv-nest .welcome-eyebrow{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;line-height:22px;letter-spacing:0;color:#5a2924;margin-bottom:32px}
+#kv-nest .welcome-copy h2{font-family:'Bodoni 72','Bodoni MT',Didot,serif;font-size:40px;font-style:normal;font-weight:700;line-height:48px;letter-spacing:0;color:#5a2924;margin:0 0 32px}
+#kv-nest .welcome-copy h2 span{color:#825d33}
+#kv-nest .welcome-description p{font-family:Manrope,sans-serif;font-size:14px;font-style:normal;font-weight:400;line-height:28px;letter-spacing:.28px;color:#615842;margin:0}
+#kv-nest .welcome-description p+p{margin-top:4px}
+#kv-nest .welcome-description strong{font-weight:700}
+@media(max-width:760px){#kv-nest .welcome-section{padding:48px 0}#kv-nest .welcome-grid{grid-template-columns:1fr;gap:32px}#kv-nest .welcome-photo{max-height:540px}#kv-nest .welcome-eyebrow{margin-bottom:20px}#kv-nest .welcome-copy h2{font-size:32px;line-height:40px;margin-bottom:24px}}
+
+#kv-nest .welcome-media{position:relative;display:flex;flex-direction:column;min-width:0}
+#kv-nest .nearby-btn{position:absolute;left:16px;right:16px;bottom:16px;display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:rgba(255,255,255,.96);color:#171715;border:1px solid #dcd3c7;border-radius:12px;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.14);transition:background .15s}
+#kv-nest .nearby-btn:hover{background:#ffffff}
+#kv-nest .nearby-modal{width:min(920px,calc(100vw - 40px));height:min(82vh,860px);border:0;border-radius:20px;padding:0;background:#fff;color:#171715;box-shadow:0 24px 80px #0005;overflow:hidden}
+#kv-nest .nearby-modal::backdrop{background:#181611b3;backdrop-filter:blur(5px)}
+#kv-nest .nearby-modal-inner{display:flex;flex-direction:column;height:100%}
+#kv-nest .nearby-modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid #eee8de}
+#kv-nest .nearby-modal-head h3{margin:0;font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-size:24px;color:#5a2924}
+#kv-nest .nearby-gallery{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+#kv-nest .nearby-gallery img{width:100%;height:auto;border-radius:12px;display:block;background:#eee8de}
+@media(max-width:600px){#kv-nest .nearby-modal{width:calc(100vw - 24px);height:88vh}#kv-nest .nearby-modal-head{padding:16px}#kv-nest .nearby-gallery{padding:16px}}

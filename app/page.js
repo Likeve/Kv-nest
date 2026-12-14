@@ -1,0 +1,154 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import content from "./content.json";
+import { welcomeMarkup } from "./welcome";
+import { apartmentMarkup, initializeApartmentTabs } from "./apartment";
+import { initializeEntrance } from "./entrance";
+import { curatedTranslations } from "./localization";
+
+let initialized = false;
+
+const heroBody = content.body
+  .replace(/<section id="apartment"[\s\S]*?<\/section>/, apartmentMarkup)
+  .replace(/<section class="section"><div class="wrap intro">[\s\S]*?<\/section>/, welcomeMarkup)
+  .replace(/<div class="hero-mantra"[^>]*>.*?<\/div>/, '<div class="hero-mantra reveal-fade"><span class="dot"></span> Chengdu, China</div>')
+  .replace('A cozy place of your own.', 'A <span class="hero-title-accent">Cozy place</span> of your own.')
+  .replace('A private, work-ready apartment in Chengdu for <strong>remote workers, creators and digital nomads</strong>. Stay for weeks or months — and experience Chengdu\'s authentic local life at your own pace.', 'This is a private apartment located in Chengdu, China, suitable for <strong>Remote workers, Freelancers and Digital nomads</strong> to stay in Chengdu for a few weeks or days. Experience the authentic local life in Chengdu.')
+  .replace(/<span class="expand">.*?<\/span>/, `<span class="expand"><svg class="photo-grid-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${[3,8,13].flatMap(y => [3,8,13].map(x => `<circle cx="${x}" cy="${y}" r="1.5"/>`)).join('')}</svg><span>All photo</span></span>`);
+
+export default function Page() {
+  const root = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!initialized) {
+      initialized = true;
+      for (const originalSrc of content.scripts) {
+        // Make the inline language tables available to our reviewed copy layer.
+        let src = originalSrc.includes("var HERO_EN = null;")
+          ? originalSrc.replace(
+              "var HERO_EN = null;",
+              "window.__kvnestDict = D; window.__kvnestBlocks = BLOCKS; var HERO_EN = null;",
+            )
+          : originalSrc;
+        if (src.includes("function refreshPrices()")) {
+          src = src
+            .replace(
+              "el.textContent=money(+el.dataset.cny)+' / '+el.dataset.unit",
+              "el.textContent=money(+el.dataset.cny)+' / '+((window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang][el.dataset.unit])||el.dataset.unit)",
+            )
+            .replace(
+              "el.textContent=money(+el.dataset.cny)+'/'+el.dataset.unit",
+              "el.textContent=money(+el.dataset.cny)+'/'+((window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang][el.dataset.unit])||el.dataset.unit)",
+            )
+            .replace(
+              "el.textContent=money(+el.dataset.cnyNightly)+'/night'",
+              "el.textContent=money(+el.dataset.cnyNightly)+(window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang]['/night']||'/night')",
+            );
+        }
+        if (src.includes("function makePicker(cfg)")) {
+          src = src
+            .replace(
+              "var months=['January','February','March','April','May','June','July','August','September','October','November','December'];",
+              "function formatMonthLabel(d){return new Intl.DateTimeFormat(document.documentElement.lang||'en',{year:'numeric',month:'long'}).format(d)} function dateLabel(d){return new Intl.DateTimeFormat(document.documentElement.lang||'en',{year:'numeric',month:'long',day:'numeric'}).format(d)}",
+            )
+            .replace("display.textContent=months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();", "display.textContent=dateLabel(d);")
+            .replace("monthLabel.textContent=months[viewMonth]+' '+viewYear;", "monthLabel.textContent=formatMonthLabel(new Date(viewYear,viewMonth,1));")
+            .replace("if(ci)ci.updateDisplay();if(co)co.updateDisplay();", "window.__refreshDateLabels=function(){if(ci)ci.updateDisplay();if(co)co.updateDisplay();};if(ci)ci.updateDisplay();if(co)co.updateDisplay();");
+        }
+        if (src.includes("window.__kvnestDict = D;")) {
+          // A late API response must never replace reviewed copy with machine output.
+          src = src.replace(
+            "if(x.node.__i18nLang===lang){ x.node.nodeValue = x.node.__i18nOrig.replace(x.key,t); }",
+            "if(x.node.__i18nLang===lang && !(D[lang] && D[lang][x.key])){ x.node.nodeValue = x.node.__i18nOrig.replace(x.key,t); }",
+          ).replace(
+            "current = (LANGS.some(function(l){return l.code===lang;}) ? lang : 'en');",
+            "current = (LANGS.some(function(l){return l.code===lang;}) ? lang : 'en'); window.__kvnestLang = current;",
+          ).replace(
+            "document.documentElement.lang = current;",
+            "document.documentElement.lang = current; window.__kvnestLang = current; if(window.__refreshDateLabels) window.__refreshDateLabels(); document.querySelectorAll('#checkinDisplay, #checkoutDisplay').forEach(function(el){var input=document.getElementById(el.id==='checkinDisplay'?'checkin':'checkout'); if(input&&input.value){var d=new Date(input.value+'T12:00:00'); var formatted=new Intl.DateTimeFormat(current,{year:'numeric',month:'long',day:'numeric'}).format(d); if(el.textContent!==formatted) el.textContent=formatted;}}); if(window.__onRates) window.__onRates();",
+          );
+        }
+        const el = document.createElement("script");
+        el.textContent = src;
+        document.body.appendChild(el);
+      }
+      const localeCopy = document.createElement("script");
+      localeCopy.textContent = `(() => {
+        const patches = ${JSON.stringify(curatedTranslations)};
+        const dict = window.__kvnestDict;
+        const blocks = window.__kvnestBlocks;
+        if (!dict || !blocks) return;
+        for (const [lang, patch] of Object.entries(patches)) {
+          dict[lang] = Object.assign(dict[lang] || {}, patch.text || {});
+          Object.assign(blocks, Object.fromEntries(Object.entries(patch.blocks || {}).map(([selector, copy]) => [
+            selector,
+            Object.assign(blocks[selector] || {}, copy),
+          ])));
+        }
+        const translateAttributes = (root, lang) => {
+          const copy = dict[lang] || {};
+          const selector = '[alt], [title], [aria-label], [placeholder]';
+          const elements = [];
+          if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) elements.push(root);
+          if (root.querySelectorAll) elements.push(...root.querySelectorAll(selector));
+          for (const el of elements) {
+            el.__i18nAttrs = el.__i18nAttrs || {};
+            for (const name of ['alt', 'title', 'aria-label', 'placeholder']) {
+              if (!el.hasAttribute(name)) continue;
+              if (el.__i18nAttrs[name] === undefined) el.__i18nAttrs[name] = el.getAttribute(name);
+              const original = el.__i18nAttrs[name];
+              const key = original.replace(/\\s+/g, ' ').trim();
+              el.setAttribute(name, lang !== 'en' && copy[key] ? original.replace(key, copy[key]) : original);
+            }
+          }
+        };
+        const applyDateLanguage = lang => {
+          for (const [displayId, inputId] of [['checkinDisplay', 'checkin'], ['checkoutDisplay', 'checkout']]) {
+            const display = document.getElementById(displayId);
+            const input = document.getElementById(inputId);
+            if (!display || !input || !input.value) continue;
+            const date = new Date(input.value + 'T12:00:00');
+            const formatted = new Intl.DateTimeFormat(lang || 'en', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+            if (display.textContent !== formatted) display.textContent = formatted;
+          }
+        };
+        const applyAllAttributes = () => translateAttributes(document.getElementById('kv-nest') || document.body, document.documentElement.lang || 'en');
+        if (window.__applyLang) window.__applyLang();
+        applyAllAttributes();
+        const observer = new MutationObserver(records => {
+          const lang = document.documentElement.lang || 'en';
+          const dict = window.__kvnestDict && window.__kvnestDict[lang];
+          const visit = node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              if (node.__i18nOrig === undefined) node.__i18nOrig = node.nodeValue;
+              const original = node.__i18nOrig;
+              const key = original.replace(/\\s+/g, ' ').trim();
+              if (lang === 'en') node.nodeValue = original;
+              else if (dict && dict[key]) node.nodeValue = original.replace(key, dict[key]);
+              return;
+            }
+            for (const child of node.childNodes || []) visit(child);
+          };
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              visit(node);
+              if (node.nodeType === Node.ELEMENT_NODE) translateAttributes(node, lang);
+            }
+          }
+          applyDateLanguage(lang);
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        const reapply = window.__applyLang;
+        window.__applyLang = function() { reapply(); applyAllAttributes(); applyDateLanguage(document.documentElement.lang); };
+      })();`;
+      document.body.appendChild(localeCopy);
+      initializeApartmentTabs();
+    }
+    return initializeEntrance(root.current);
+  }, []);
+
+  return (
+    <div id="kv-nest" ref={root} dangerouslySetInnerHTML={{ __html: heroBody }} />
+  );
+}

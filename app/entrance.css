@@ -1,0 +1,186 @@
+/* Calm, one-time entrances. Content is visible unless JS has installed the
+   observer; a failed script or disabled JS never leaves the page concealed. */
+#kv-nest {
+  --entrance-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+#kv-nest [data-entrance] {
+  --entrance-y: 18px;
+  --entrance-scale: 1;
+  --entrance-duration: 620ms;
+}
+
+#kv-nest [data-entrance="heading"] {
+  --entrance-y: 24px;
+  --entrance-duration: 760ms;
+}
+
+#kv-nest [data-entrance="nav"] {
+  --entrance-y: -6px;
+  --entrance-duration: 480ms;
+}
+
+#kv-nest [data-entrance="eyebrow"],
+#kv-nest [data-entrance="detail"] {
+  --entrance-y: 9px;
+  --entrance-duration: 500ms;
+}
+
+#kv-nest [data-entrance="surface"] {
+  --entrance-y: 0px;
+  --entrance-duration: 800ms;
+}
+
+#kv-nest [data-entrance="row"] {
+  --entrance-y: 8px;
+  --entrance-duration: 600ms;
+}
+
+#kv-nest [data-entrance="question"] {
+  --entrance-y: 8px;
+  --entrance-duration: 460ms;
+}
+
+#kv-nest [data-entrance="amenity"] {
+  --entrance-y: 6px;
+  --entrance-duration: 420ms;
+}
+
+#kv-nest .apartment-tabs[data-entrance] {
+  --entrance-duration: 480ms;
+}
+
+#kv-nest [data-entrance="image"] {
+  --entrance-y: 22px;
+  --entrance-scale: .985;
+  --entrance-duration: 900ms;
+}
+
+#kv-nest [data-entrance="photo"] {
+  --entrance-y: 0px;
+  --entrance-scale: 1.035;
+  --entrance-duration: 1100ms;
+}
+
+#kv-nest [data-entrance="thumbnail"] {
+  --entrance-y: 12px;
+  --entrance-scale: .97;
+  --entrance-duration: 650ms;
+}
+
+#kv-nest [data-entrance="card"] {
+  --entrance-y: 24px;
+  --entrance-scale: .99;
+  --entrance-duration: 720ms;
+}
+
+#kv-nest [data-entrance="button"] {
+  --entrance-y: 10px;
+  --entrance-duration: 480ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #kv-nest[data-entrance-ready] [data-entrance-state="pending"] {
+    opacity: 0;
+  }
+
+  #kv-nest[data-entrance-ready] [data-entrance-state="running"] {
+    animation: nest-enter var(--entrance-duration) var(--entrance-ease) var(--entrance-delay, 0ms) both;
+  }
+
+  #kv-nest[data-entrance-ready] [data-entrance="surface"][data-entrance-state="running"] {
+    animation-name: nest-fade;
+  }
+
+  /* Interaction surfaces have a shorter entrance whenever they are opened. */
+  #kv-nest dialog[open],
+  #kv-nest .plans-modal:not([hidden]) .plans-modal-dialog,
+  #kv-nest .custom-modal:not([hidden]) .custom-modal-dialog,
+  #kv-nest .terms-modal:not([hidden]) .terms-modal-dialog,
+  #kv-nest .dm-pop:not([hidden]),
+  #kv-nest .lang-menu.open,
+  #kv-nest .mobile-nav.open {
+    animation: nest-open 260ms var(--entrance-ease) both;
+  }
+
+  #kv-nest dialog[open]::backdrop {
+    animation: nest-backdrop 260ms ease-out both;
+  }
+}
+
+/* Individual transform properties preserve gallery navigation centering,
+   carousel transforms, sticky layouts and existing button hover effects. */
+@keyframes nest-enter {
+  from { opacity: 0; translate: 0 var(--entrance-y); scale: var(--entrance-scale); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes nest-open {
+  from { opacity: 0; translate: 0 8px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes nest-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nest-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  #kv-nest [data-entrance] {
+    --entrance-y: 12px;
+    --entrance-duration: 540ms;
+  }
+
+  #kv-nest [data-entrance="surface"],
+  #kv-nest [data-entrance="photo"] { --entrance-y: 0px; }
+
+  #kv-nest [data-entrance="nav"] { --entrance-y: -4px; }
+
+  #kv-nest[data-entrance-ready] [data-entrance-state="running"] {
+    animation-delay: min(calc(var(--entrance-delay, 0ms) * .55), 260ms);
+  }
+
+  #kv-nest [data-entrance="row"] { --entrance-y: 6px; }
+
+  #kv-nest[data-entrance-ready] [data-entrance="row"][data-entrance-state="running"] {
+    animation-delay: calc(var(--entrance-delay, 0ms) * .55);
+  }
+
+  #kv-nest [data-entrance="question"] {
+    --entrance-y: 6px;
+    --entrance-duration: 420ms;
+  }
+
+  #kv-nest [data-entrance="amenity"] {
+    --entrance-y: 6px;
+    --entrance-duration: 420ms;
+  }
+
+  #kv-nest[data-entrance-ready] [data-entrance="question"][data-entrance-state="running"],
+  #kv-nest[data-entrance-ready] [data-entrance="amenity"][data-entrance-state="running"] {
+    animation-delay: var(--entrance-delay, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #kv-nest *, #kv-nest *::before, #kv-nest *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  #kv-nest [data-entrance] {
+    opacity: 1 !important;
+    animation: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
