@@ -1,4 +1,6 @@
+import { randomBytes } from "node:crypto";
 import Stripe from "stripe";
+import { hasSupabaseOrders, upsertOrder } from "../../lib/supabase-orders";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
@@ -9,6 +11,10 @@ function toMinorUnits(amount, currency) {
   return Math.round(amount * factor);
 }
 
+function newOrderNumber() {
+  return `KV-${randomBytes(10).toString("hex").toUpperCase()}`;
+}
+
 export async function POST(req) {
   if (!process.env.STRIPE_SECRET_KEY) {
     return Response.json({ error: "Stripe is not configured yet. Add STRIPE_SECRET_KEY to .env.local." }, { status: 500 });
@@ -16,8 +22,18 @@ export async function POST(req) {
 
   try {
     const body = await req.json();
-    const { checkin, checkout, guests, nights, base, services } = body;
-    const currency = String(body.currency || process.env.STRIPE_CURRENCY || "cny").toLowerCase();
+    const { checkin, checkout, guests, nights, base, services } = body || {};
+    const email = String(body?.email || "").trim().toLowerCase();
+    const primaryGuestName = String(body?.primaryGuestName || "").trim().replace(/\s+/gu, " ");
+    if (
+      email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      primaryGuestName.length < 2 ||
+      primaryGuestName.length > 100
+    ) {
+      return Response.json({ error: "Enter the primary guest name and a valid payment email." }, { status: 400 });
+    }
+    const currency = String(body?.currency || process.env.STRIPE_CURRENCY || "cny").toLowerCase();
 
     if (!/^[a-z]{3}$/.test(currency)) {
       return Response.json({ error: "Invalid currency." }, { status: 400 });
@@ -28,6 +44,7 @@ export async function POST(req) {
 
     // NOTE: amounts arrive pre-converted by the client using the same FX source used for the on-screen price.
     // Before going live, recompute totals server-side from a price catalog to prevent price tampering.
+    const orderNumber = newOrderNumber();
     const lineItems = [
       {
         quantity: 1,
@@ -58,23 +75,58 @@ export async function POST(req) {
       });
     }
 
+    const orderMetadata = {
+      order_number: orderNumber,
+      checkin: String(checkin),
+      checkout: String(checkout),
+      guests: String(guests || 1),
+      nights: String(Math.round(nights)),
+      currency,
+      payer_email: email,
+      primary_guest_name: primaryGuestName,
+    };
+    const amountTotal = lineItems.reduce((sum, item) => sum + item.quantity * item.price_data.unit_amount, 0);
+    orderMetadata.amount_total = String(amountTotal);
+
     const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
-      success_url: `${origin}/?payment=success`,
+      client_reference_id: orderNumber,
+      customer_email: email,
+      success_url: `${origin}/?payment=success&order=${orderNumber}`,
       cancel_url: `${origin}/?payment=cancelled`,
-      metadata: {
-        checkin: String(checkin),
-        checkout: String(checkout),
-        guests: String(guests || 1),
-        currency,
-      },
+      metadata: orderMetadata,
+      payment_intent_data: { metadata: orderMetadata },
     });
 
-    return Response.json({ url: session.url });
+    if (hasSupabaseOrders()) {
+      try {
+        await upsertOrder({
+          order_number: orderNumber,
+          stripe_checkout_session_id: session.id,
+          stripe_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : null,
+          payer_email: email,
+          primary_guest_name: primaryGuestName,
+          checkin_date: String(checkin),
+          checkout_date: String(checkout),
+          guest_count: Math.max(1, Math.round(Number(guests) || 1)),
+          nights: Math.round(nights),
+          currency,
+          amount_total: amountTotal,
+          payment_status: "unpaid",
+          booking_status: "awaiting_payment",
+          updated_at: new Date().toISOString(),
+        });
+      } catch (error) {
+        await stripe.checkout.sessions.expire(session.id).catch(() => {});
+        throw error;
+      }
+    }
+
+    return Response.json({ url: session.url, orderNumber });
   } catch (err) {
-    console.error("Stripe checkout session error:", err);
-    return Response.json({ error: err?.message || "Could not start checkout." }, { status: 500 });
+    console.error("Stripe checkout session error:", err?.status || err?.type || "unknown error");
+    return Response.json({ error: "Could not start checkout. Please try again." }, { status: 500 });
   }
 }

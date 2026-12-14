@@ -394,3 +394,54 @@ export const curatedTranslations = Object.fromEntries(
     },
   ]),
 );
+
+const bookingIdentityTranslations = {
+  "zh-CN": {
+    "Primary guest name": "主要入住人姓名",
+    "Full name used for the booking": "预订时填写的姓名",
+    "Payment email": "付款邮箱",
+  },
+  "zh-TW": {
+    "Primary guest name": "主要入住人姓名",
+    "Full name used for the booking": "預訂時填寫的姓名",
+    "Payment email": "付款電子郵件",
+  },
+  ja: {
+    "Primary guest name": "代表宿泊者名",
+    "Full name used for the booking": "予約時に登録した氏名",
+    "Payment email": "お支払い用メールアドレス",
+  },
+  ko: {
+    "Primary guest name": "대표 투숙객 이름",
+    "Full name used for the booking": "예약에 사용할 이름",
+    "Payment email": "결제 이메일",
+  },
+  th: {
+    "Primary guest name": "ชื่อผู้เข้าพักหลัก",
+    "Full name used for the booking": "ชื่อที่ใช้ในการจอง",
+    "Payment email": "อีเมลสำหรับชำระเงิน",
+  },
+  ms: {
+    "Primary guest name": "Nama tetamu utama",
+    "Full name used for the booking": "Nama yang digunakan untuk tempahan",
+    "Payment email": "E-mel pembayaran",
+  },
+  vi: {
+    "Primary guest name": "Họ tên người lưu trú chính",
+    "Full name used for the booking": "Họ tên dùng khi đặt phòng",
+    "Payment email": "Email thanh toán",
+  },
+  es: {
+    "Primary guest name": "Nombre del huésped principal",
+    "Full name used for the booking": "Nombre usado en la reserva",
+    "Payment email": "Correo electrónico del pago",
+  },
+  fr: {
+    "Primary guest name": "Nom du voyageur principal",
+    "Full name used for the booking": "Nom utilisé pour la réservation",
+    "Payment email": "E-mail de paiement",
+  },
+};
+for (const [language, strings] of Object.entries(bookingIdentityTranslations)) {
+  Object.assign(curatedTranslations[language].text, strings);
+}
