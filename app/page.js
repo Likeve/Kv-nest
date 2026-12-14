@@ -54,16 +54,11 @@ export default function Page() {
               "el.textContent=money(+el.dataset.cnyNightly)+(window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang]['/night']||'/night')",
             );
         }
-        if (src.includes("$('#request').disabled=!valid||gearOver;")) {
-          src = src
-            .replace(
-              "$('#request').disabled=!valid||gearOver;",
-              "$('#request').disabled=!valid||gearOver||!($('#primaryGuestName')&&$('#primaryGuestName').value.trim())||!($('#bookingEmail')&&$('#bookingEmail').value.trim());",
-            )
-            .replace(
-              "$('#checkin').onchange=datesChanged;$('#checkout').onchange=updatePrice;datesChanged();",
-              "$('#checkin').onchange=datesChanged;$('#checkout').onchange=updatePrice;$('#primaryGuestName').oninput=updatePrice;$('#bookingEmail').oninput=updatePrice;datesChanged();",
-            );
+        if (src.includes("$('#bookingForm').onsubmit = function(e){")) {
+          src = src.replace(
+            "$('#bookingForm').onsubmit = function(e){\n    e.preventDefault();\n    var v = updatePrice();\n    if (!v.valid) return;\n    openTerms();\n  };",
+            "var checkBookingContact=function(){\n    var nameEl=$('#primaryGuestName'), emailEl=$('#bookingEmail'), err=$('#bookingError');\n    var nameOk=!!(nameEl&&nameEl.value.trim()), emailOk=!!(emailEl&&emailEl.value.trim());\n    if (!nameOk || !emailOk){\n      var missing=!nameOk&&!emailOk?'primary guest name and payment email':(!nameOk?'primary guest name':'payment email');\n      if (err) err.textContent='Please enter your '+missing+' to continue.';\n      var target=!nameOk?nameEl:emailEl;\n      if (target){ target.scrollIntoView({behavior:'smooth',block:'center'}); target.focus({preventScroll:true}); }\n      return false;\n    }\n    return true;\n  };\n  ['primaryGuestName','bookingEmail'].forEach(function(id){\n    var el=document.getElementById(id);\n    if (el) el.addEventListener('input', function(){ var err=$('#bookingError'); if (err && err.textContent.indexOf('Please enter your')===0) err.textContent=''; });\n  });\n  $('#bookingForm').onsubmit = function(e){\n    e.preventDefault();\n    var v = updatePrice();\n    if (!v.valid) return;\n    if (!checkBookingContact()) return;\n    openTerms();\n  };",
+          );
         }
         if (src.includes("function openTerms()") && src.includes("create-checkout-session")) {
           src = src.replace(
