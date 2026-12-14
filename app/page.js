@@ -6,16 +6,24 @@ import { welcomeMarkup } from "./welcome";
 import { apartmentMarkup, initializeApartmentTabs } from "./apartment";
 import { initializeEntrance } from "./entrance";
 import { curatedTranslations } from "./localization";
+import { OrderLookup } from "./order-lookup";
+import "./order-lookup.css";
 
 let initialized = false;
 
-const heroBody = content.body
+let heroBody = content.body
   .replace(/<section id="apartment"[\s\S]*?<\/section>/, apartmentMarkup)
   .replace(/<section class="section"><div class="wrap intro">[\s\S]*?<\/section>/, welcomeMarkup)
   .replace(/<div class="hero-mantra"[^>]*>.*?<\/div>/, '<div class="hero-mantra reveal-fade"><span class="dot"></span> Chengdu, China</div>')
   .replace('A cozy place of your own.', 'A <span class="hero-title-accent">Cozy place</span> of your own.')
   .replace('A private, work-ready apartment in Chengdu for <strong>remote workers, creators and digital nomads</strong>. Stay for weeks or months — and experience Chengdu\'s authentic local life at your own pace.', 'This is a private apartment located in Chengdu, China, suitable for <strong>Remote workers, Freelancers and Digital nomads</strong> to stay in Chengdu for a few weeks or days. Experience the authentic local life in Chengdu.')
-  .replace(/<span class="expand">.*?<\/span>/, `<span class="expand"><svg class="photo-grid-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${[3,8,13].flatMap(y => [3,8,13].map(x => `<circle cx="${x}" cy="${y}" r="1.5"/>`)).join('')}</svg><span>All photo</span></span>`);
+  .replace(/<span class="expand">.*?<\/span>/, `<span class="expand"><svg class="photo-grid-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${[3,8,13].flatMap(y => [3,8,13].map(x => `<circle cx="${x}" cy="${y}" r="1.5"/>`)).join('')}</svg><span>All photo</span></span>`)
+  .replace('<div class="mobile"><a class="nav-book" href="#booking">', '<div class="mobile"><a class="nav-check mobile-search" id="navCheckMobile" href="#booking" aria-label="Check my stay"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></a><a class="nav-book" href="#booking">');
+
+heroBody = heroBody.replace(
+  '<div id="bookingError" class="error" aria-live="polite"></div>',
+  '<div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label></div><div id="bookingError" class="error" aria-live="polite"></div>'
+);
 
 export default function Page() {
   const root = useRef(null);
@@ -45,6 +53,23 @@ export default function Page() {
               "el.textContent=money(+el.dataset.cnyNightly)+'/night'",
               "el.textContent=money(+el.dataset.cnyNightly)+(window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang]['/night']||'/night')",
             );
+        }
+        if (src.includes("$('#request').disabled=!valid||gearOver;")) {
+          src = src
+            .replace(
+              "$('#request').disabled=!valid||gearOver;",
+              "$('#request').disabled=!valid||gearOver||!($('#primaryGuestName')&&$('#primaryGuestName').value.trim())||!($('#bookingEmail')&&$('#bookingEmail').value.trim());",
+            )
+            .replace(
+              "$('#checkin').onchange=datesChanged;$('#checkout').onchange=updatePrice;datesChanged();",
+              "$('#checkin').onchange=datesChanged;$('#checkout').onchange=updatePrice;$('#primaryGuestName').oninput=updatePrice;$('#bookingEmail').oninput=updatePrice;datesChanged();",
+            );
+        }
+        if (src.includes("function openTerms()") && src.includes("create-checkout-session")) {
+          src = src.replace(
+            "var payload = {",
+            "var payload = { email: $('#bookingEmail').value.trim(), primaryGuestName: $('#primaryGuestName').value.trim(),"
+          );
         }
         if (src.includes("function makePicker(cfg)")) {
           src = src
@@ -149,6 +174,9 @@ export default function Page() {
   }, []);
 
   return (
-    <div id="kv-nest" ref={root} dangerouslySetInnerHTML={{ __html: heroBody }} />
+    <>
+      <div id="kv-nest" ref={root} dangerouslySetInnerHTML={{ __html: heroBody }} />
+      <OrderLookup />
+    </>
   );
 }
