@@ -27,6 +27,7 @@ const COPY = {
     nights: "Nights",
     total: "Total paid",
     email: "Payment email",
+    placedAt: "Order placed",
     statuses: { unpaid: "Awaiting payment", processing: "Processing", paid: "Paid", failed: "Payment failed", expired: "Expired", refunded: "Refunded", partially_refunded: "Partially refunded", awaiting_payment: "Awaiting payment", needs_confirmation: "Awaiting host confirmation", confirmed: "Confirmed", cancelled: "Cancelled", completed: "Completed" },
   },
   "zh-CN": {
@@ -53,6 +54,7 @@ const COPY = {
     nights: "入住晚数",
     total: "实付金额",
     email: "付款邮箱",
+    placedAt: "下单时间",
     statuses: { unpaid: "待付款", processing: "处理中", paid: "已付款", failed: "付款失败", expired: "已过期", refunded: "已退款", partially_refunded: "部分退款", awaiting_payment: "待付款", needs_confirmation: "待房东确认", confirmed: "已确认", cancelled: "已取消", completed: "已完成" },
   },
   "zh-TW": {
@@ -79,6 +81,7 @@ const COPY = {
     nights: "入住晚數",
     total: "實付金額",
     email: "付款電子郵件",
+    placedAt: "下單時間",
     statuses: { unpaid: "待付款", processing: "處理中", paid: "已付款", failed: "付款失敗", expired: "已逾期", refunded: "已退款", partially_refunded: "部分退款", awaiting_payment: "待付款", needs_confirmation: "待房東確認", confirmed: "已確認", cancelled: "已取消", completed: "已完成" },
   },
   ja: {
@@ -105,6 +108,7 @@ const COPY = {
     nights: "宿泊数",
     total: "お支払い金額",
     email: "お支払い時のメール",
+    placedAt: "注文日時",
     statuses: { unpaid: "お支払い待ち", processing: "処理中", paid: "支払い済み", failed: "支払い失敗", expired: "期限切れ", refunded: "返金済み", partially_refunded: "一部返金済み", awaiting_payment: "お支払い待ち", needs_confirmation: "ホストの確認待ち", confirmed: "予約確定", cancelled: "キャンセル済み", completed: "完了" },
   },
   ko: {
@@ -131,6 +135,7 @@ const COPY = {
     nights: "숙박 일수",
     total: "결제 금액",
     email: "결제 이메일",
+    placedAt: "주문 시각",
     statuses: { unpaid: "결제 대기", processing: "처리 중", paid: "결제 완료", failed: "결제 실패", expired: "만료됨", refunded: "환불 완료", partially_refunded: "일부 환불", awaiting_payment: "결제 대기", needs_confirmation: "호스트 확인 대기", confirmed: "예약 확정", cancelled: "취소됨", completed: "완료" },
   },
   th: {
@@ -157,6 +162,7 @@ const COPY = {
     nights: "จำนวนคืน",
     total: "ยอดชำระแล้ว",
     email: "อีเมลที่ใช้ชำระเงิน",
+    placedAt: "เวลาสั่งจอง",
     statuses: { unpaid: "รอชำระเงิน", processing: "กำลังดำเนินการ", paid: "ชำระแล้ว", failed: "ชำระเงินไม่สำเร็จ", expired: "หมดอายุ", refunded: "คืนเงินแล้ว", partially_refunded: "คืนเงินบางส่วน", awaiting_payment: "รอชำระเงิน", needs_confirmation: "รอที่พักยืนยัน", confirmed: "ยืนยันแล้ว", cancelled: "ยกเลิกแล้ว", completed: "เสร็จสิ้น" },
   },
   ms: {
@@ -183,6 +189,7 @@ const COPY = {
     nights: "Malam",
     total: "Jumlah dibayar",
     email: "E-mel pembayaran",
+    placedAt: "Masa tempahan",
     statuses: { unpaid: "Menunggu bayaran", processing: "Sedang diproses", paid: "Dibayar", failed: "Bayaran gagal", expired: "Tamat tempoh", refunded: "Dikembalikan", partially_refunded: "Dikembalikan sebahagian", awaiting_payment: "Menunggu bayaran", needs_confirmation: "Menunggu pengesahan hos", confirmed: "Disahkan", cancelled: "Dibatalkan", completed: "Selesai" },
   },
   vi: {
@@ -209,6 +216,7 @@ const COPY = {
     nights: "Số đêm",
     total: "Tổng đã thanh toán",
     email: "Email thanh toán",
+    placedAt: "Thời gian đặt",
     statuses: { unpaid: "Chờ thanh toán", processing: "Đang xử lý", paid: "Đã thanh toán", failed: "Thanh toán thất bại", expired: "Đã hết hạn", refunded: "Đã hoàn tiền", partially_refunded: "Đã hoàn tiền một phần", awaiting_payment: "Chờ thanh toán", needs_confirmation: "Chờ chủ nhà xác nhận", confirmed: "Đã xác nhận", cancelled: "Đã hủy", completed: "Hoàn tất" },
   },
   es: {
@@ -235,6 +243,7 @@ const COPY = {
     nights: "Noches",
     total: "Total pagado",
     email: "Correo del pago",
+    placedAt: "Fecha del pedido",
     statuses: { unpaid: "Pendiente de pago", processing: "En proceso", paid: "Pagado", failed: "Pago fallido", expired: "Caducado", refunded: "Reembolsado", partially_refunded: "Reembolso parcial", awaiting_payment: "Pendiente de pago", needs_confirmation: "Pendiente de confirmación del anfitrión", confirmed: "Confirmada", cancelled: "Cancelada", completed: "Completada" },
   },
   fr: {
@@ -261,6 +270,7 @@ const COPY = {
     nights: "Nuits",
     total: "Total payé",
     email: "E-mail du paiement",
+    placedAt: "Date de commande",
     statuses: { unpaid: "En attente de paiement", processing: "En cours de traitement", paid: "Payé", failed: "Échec du paiement", expired: "Expiré", refunded: "Remboursé", partially_refunded: "Partiellement remboursé", awaiting_payment: "En attente de paiement", needs_confirmation: "En attente de confirmation de l’hôte", confirmed: "Confirmée", cancelled: "Annulée", completed: "Terminée" },
   },
 };
@@ -277,6 +287,23 @@ function formatDate(value, language) {
   const date = new Date(`${value}T12:00:00`);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat(language || "en", { year: "numeric", month: "long", day: "numeric" }).format(date);
+}
+
+function formatDateTime(value, language, timeZone) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  try {
+    return new Intl.DateTimeFormat(language || "en", {
+      year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit",
+      timeZone: timeZone || undefined, timeZoneName: "short",
+    }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat(language || "en", {
+      year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit",
+      timeZoneName: "short",
+    }).format(date);
+  }
 }
 
 function formatMoney(amount, currency, language) {
@@ -428,6 +455,8 @@ export function OrderLookup() {
             <p className="order-lookup-reference">{order.orderNumber}</p>
             <dl className="order-lookup-details">
               <div><dt>{copy.payment}</dt><dd>{status(order.paymentStatus)}</dd></div>
+              <div><dt>Stripe mode</dt><dd>{order.stripeMode || "—"}</dd></div>
+              <div><dt>{copy.placedAt}</dt><dd>{formatDateTime(order.createdAt, language, order.customerTimeZone)}</dd></div>
               <div><dt>{copy.reservation}</dt><dd>{status(order.bookingStatus)}</dd></div>
               <div><dt>{copy.checkin}</dt><dd>{formatDate(order.checkin, language)}</dd></div>
               <div><dt>{copy.checkout}</dt><dd>{formatDate(order.checkout, language)}</dd></div>

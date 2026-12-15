@@ -1,0 +1,13 @@
+.welcome-confetti i {
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%) rotate(var(--rotate));
+  animation-name: confetti-burst;
+  animation-timing-function: cubic-bezier(.14, .68, .28, 1);
+}
+
+@keyframes confetti-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(var(--rotate)); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(.8) rotate(calc(var(--rotate) + 420deg)); }
+}

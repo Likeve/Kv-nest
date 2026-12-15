@@ -133,7 +133,7 @@ export default function Page() {
         if (src.includes("function openTerms()") && src.includes("create-checkout-session")) {
           src = src.replace(
             "var payload = {",
-            "var payload = { email: $('#bookingEmail').value.trim(), primaryGuestName: $('#primaryGuestName').value.trim(),"
+            "var payload = { email: $('#bookingEmail').value.trim(), primaryGuestName: $('#primaryGuestName').value.trim(), customerTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',"
           );
         }
         if (src.includes("function makePicker(cfg)")) {

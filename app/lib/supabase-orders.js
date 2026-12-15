@@ -1,5 +1,7 @@
 const ORDER_SELECT = [
   "order_number",
+  "stripe_mode",
+  "customer_timezone",
   "payer_email",
   "primary_guest_name",
   "checkin_date",
@@ -71,6 +73,17 @@ export async function findOrder(orderNumber, email, primaryGuestName) {
   const expectedName = normalizeGuestName(primaryGuestName);
   return rows.find((row) => !expectedName || normalizeGuestName(row.primary_guest_name) === expectedName) || null;
 }
+
+export async function findOrderByCheckoutSession(sessionId) {
+  const query = new URLSearchParams({
+    select: ORDER_SELECT,
+    stripe_checkout_session_id: "eq." + sessionId,
+    limit: "1",
+  });
+  const response = await supabaseRequest(`orders?${query}`);
+  const rows = await response.json();
+  return rows[0] || null;
+}
 export async function updateOrderPaymentStatus(paymentIntentId, paymentStatus) {
   const query = new URLSearchParams({ stripe_payment_intent_id: `eq.${paymentIntentId}` });
   await supabaseRequest(`orders?${query}`, {
@@ -99,6 +112,8 @@ export function orderRecordFromCheckoutSession(session, overrides = {}) {
 
   return {
     order_number: metadata.order_number,
+    stripe_mode: session.livemode ? "live" : "test",
+    customer_timezone: metadata.customer_timezone || "UTC",
     stripe_checkout_session_id: session.id,
     stripe_payment_intent_id: stripeId(session.payment_intent),
     payer_email: (session.customer_details?.email || session.customer_email || metadata.payer_email || "").trim().toLowerCase() || null,

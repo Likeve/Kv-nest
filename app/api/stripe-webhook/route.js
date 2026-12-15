@@ -13,15 +13,30 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
 export async function POST(request) {
   const signature = request.headers.get("stripe-signature");
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!signature || !webhookSecret || !process.env.STRIPE_SECRET_KEY) {
+  const webhookSecrets = [
+    process.env.STRIPE_WEBHOOK_SECRET_TEST,
+    process.env.STRIPE_WEBHOOK_SECRET_LIVE,
+    process.env.STRIPE_WEBHOOK_SECRET,
+  ].filter((secret, index, all) => secret && all.indexOf(secret) === index);
+  if (!signature || webhookSecrets.length === 0 || !process.env.STRIPE_SECRET_KEY) {
     return Response.json({ error: "Stripe webhook is not configured." }, { status: 503 });
   }
 
   let event;
-  try {
-    event = stripe.webhooks.constructEvent(await request.text(), signature, webhookSecret);
-  } catch {
+  const payload = await request.text();
+  let verificationError;
+  for (const secret of webhookSecrets) {
+    try {
+      event = stripe.webhooks.constructEvent(payload, signature, secret);
+      break;
+    } catch (error) {
+      verificationError = error;
+    }
+  }
+  if (!event) {
+    console.error("Stripe webhook signature verification failed:", {
+      message: verificationError instanceof Error ? verificationError.message : String(verificationError),
+    });
     return Response.json({ error: "Invalid Stripe signature." }, { status: 400 });
   }
 
@@ -59,7 +74,12 @@ export async function POST(request) {
 
     return Response.json({ received: true });
   } catch (error) {
-    console.error("Stripe webhook order sync failed:", error?.status || "unknown status");
+    console.error("Stripe webhook order sync failed:", {
+      eventType: event.type,
+      eventId: event.id,
+      status: error?.status || null,
+      message: error instanceof Error ? error.message : String(error),
+    });
     return Response.json({ error: "Could not sync the order." }, { status: 500 });
   }
 }

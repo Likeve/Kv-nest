@@ -25,6 +25,12 @@ export async function POST(req) {
     const { checkin, checkout, guests, nights, base, services } = body || {};
     const email = String(body?.email || "").trim().toLowerCase();
     const primaryGuestName = String(body?.primaryGuestName || "").trim().replace(/\s+/gu, " ");
+    const customerTimezone = String(body?.customerTimeZone || "UTC").trim();
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: customerTimezone });
+    } catch {
+      return Response.json({ error: "Invalid customer time zone." }, { status: 400 });
+    }
     if (
       email.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
@@ -85,17 +91,18 @@ export async function POST(req) {
       currency,
       payer_email: email,
       primary_guest_name: primaryGuestName,
+      customer_timezone: customerTimezone,
     };
     const amountTotal = lineItems.reduce((sum, item) => sum + item.quantity * item.price_data.unit_amount, 0);
     orderMetadata.amount_total = String(amountTotal);
 
-    const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "https://kvnest.vercel.app/";
+    const origin = (req.headers.get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "https://kvnest.vercel.app").replace(/\/+$/, "");
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
       client_reference_id: orderNumber,
       customer_email: email,
-      success_url: `${origin}/?payment=success&order=${orderNumber}`,
+      success_url: `${origin}/order/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?payment=cancelled`,
       metadata: orderMetadata,
       payment_intent_data: { metadata: orderMetadata },
@@ -107,6 +114,8 @@ export async function POST(req) {
           order_number: orderNumber,
           stripe_checkout_session_id: session.id,
           stripe_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : null,
+          stripe_mode: session.livemode ? "live" : "test",
+          customer_timezone: customerTimezone,
           payer_email: email,
           primary_guest_name: primaryGuestName,
           checkin_date: String(checkin),

@@ -39,6 +39,8 @@ export async function POST(request) {
     return noStore({
       order: {
         orderNumber: order.order_number,
+        stripeMode: order.stripe_mode,
+        customerTimeZone: order.customer_timezone,
         payerEmail: maskEmail(order.payer_email),
         checkin: order.checkin_date,
         checkout: order.checkout_date,
