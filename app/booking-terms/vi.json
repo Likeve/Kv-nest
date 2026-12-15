@@ -1,0 +1,164 @@
+{
+  "title": "Điều khoản đặt phòng và nội quy",
+  "close": "Đóng",
+  "before": "Trước khi đặt phòng",
+  "instructions": "Vui lòng đọc và đánh dấu đồng ý với từng mục dưới đây để tiếp tục.",
+  "checks": {
+    "terms": "Tôi đã đọc và đồng ý với **điều khoản đặt phòng và nội quy**.",
+    "care": "Tôi hiểu trách nhiệm của mình về **bồi thường thiệt hại tài sản, sử dụng thiết bị sai cách và an toàn cá nhân**.",
+    "refund": "Tôi đã đọc và chấp nhận **chính sách hủy đặt phòng và hoàn tiền**."
+  },
+  "pay": "Tiếp tục thanh toán",
+  "pending": "Đang mở trang thanh toán…",
+  "error": "Không mở được trang thanh toán. Vui lòng thử lại.",
+  "intro": "Chào mừng bạn đến với KV’s Nest. Chúng tôi mong bạn có một kỳ nghỉ thoải mái, an toàn và riêng tư. Vui lòng đọc kỹ các điều khoản trước khi đặt phòng để bảo vệ quyền lợi của cả hai bên và giữ gìn không gian cho những vị khách tiếp theo.",
+  "sections": [
+    {
+      "heading": "Giữ gìn tài sản và bồi thường",
+      "blocks": [
+        [
+          "Hãy giữ gìn đồ nội thất, đồ điện, vật trang trí, thiết bị cố định, dụng cụ nhà bếp, thiết bị văn phòng và các thiết bị thuê thêm.",
+          "Hãy xin phép chủ nhà KV trước khi tháo dỡ, sửa đổi, di chuyển hoặc mang thiết bị cố định ra khỏi căn hộ.",
+          "Nếu bạn hoặc người đến thăm làm hỏng, mất, làm bẩn đồ đạc hay khiến thiết bị trục trặc do dùng sai cách, sơ suất hoặc hành vi khác, bạn phải thanh toán chi phí sửa chữa, vệ sinh hoặc thay thế theo quy định pháp luật.",
+          "Mức bồi thường dựa trên thiệt hại thực tế hợp lý, chi phí sửa chữa, giá trị và mức khấu hao của đồ vật. Không tính hao mòn tự nhiên khi sử dụng bình thường.",
+          "Hãy báo ngay cho KV khi phát hiện hư hỏng hoặc trục trặc để tránh thiệt hại thêm."
+        ]
+      ]
+    },
+    {
+      "heading": "Tuân thủ pháp luật",
+      "blocks": [
+        "Khách lưu trú và khách đến thăm đều phải tuân thủ pháp luật hiện hành của nước Cộng hòa Nhân dân Trung Hoa.",
+        "Nghiêm cấm mọi hoạt động trái pháp luật trong căn hộ, bao gồm đánh bạc trái phép, vi phạm liên quan đến ma túy, mua bán dâm trái phép, lừa đảo, bạo lực và các hành vi gây nguy hiểm cho cộng đồng hoặc xâm phạm quyền lợi hợp pháp của người khác.",
+        "Khi có dấu hiệu vi phạm, KV có quyền chấm dứt dịch vụ lưu trú theo luật và báo cơ quan chức năng nếu cần. Bên có trách nhiệm phải chịu hậu quả pháp lý và tổn thất liên quan theo luật định."
+      ]
+    },
+    {
+      "heading": "An toàn cá nhân và trách nhiệm",
+      "blocks": [
+        [
+          "Hãy chú ý giữ an toàn cho bản thân và những người đi cùng trong suốt thời gian lưu trú.",
+          "Dùng đồ điện, thiết bị nhà bếp, đồ nội thất và các tiện nghi khác theo hướng dẫn an toàn. Tránh thao tác nguy hiểm.",
+          "Nếu lỗi, thao tác sai, hành vi cá nhân hoặc việc không tuân thủ hướng dẫn của khách gây thương tích hay thiệt hại tài sản, bên có trách nhiệm phải chịu trách nhiệm theo luật.",
+          "Khi KV đã thực hiện đầy đủ nghĩa vụ bảo đảm an toàn và không phải chịu trách nhiệm pháp lý nào khác, KV không chịu tổn thất do hành vi của khách hoặc nguyên nhân khác không thuộc trách nhiệm của KV.",
+          "Điều khoản này không loại trừ hoặc hạn chế nghĩa vụ bảo đảm an toàn hay các trách nhiệm pháp lý khác của KV.",
+          "Bạn nên mua bảo hiểm du lịch, y tế hoặc tai nạn cá nhân phù hợp."
+        ]
+      ]
+    },
+    {
+      "heading": "Đồ dùng cá nhân và tài sản có giá trị",
+      "blocks": [
+        "Hãy bảo quản cẩn thận tiền mặt, hộ chiếu, thiết bị điện tử, đồ quý giá và tài sản cá nhân khác.",
+        "Khi ra ngoài, hãy đóng cửa sổ, khóa cửa ra vào và không chia sẻ mã khóa hoặc thông tin ra vào với người không có phận sự.",
+        "Nếu xảy ra mất mát hoặc trộm cắp do khách bảo quản không cẩn thận, trách nhiệm được xác định theo pháp luật."
+      ]
+    },
+    {
+      "heading": "Giờ yên tĩnh và tôn trọng hàng xóm",
+      "blocks": [
+        "KV’s Nest nằm trong khu dân cư. Mong bạn tôn trọng hàng xóm và giữ gìn trật tự chung.",
+        [
+          "Vui lòng giữ yên tĩnh từ 22:00 đến 08:00 sáng hôm sau.",
+          "Không tổ chức tiệc, tụ tập đông người hoặc gây tiếng ồn quá mức.",
+          "Bạn có thể làm việc từ xa, họp video và sáng tạo nội dung. Hãy giữ âm lượng vừa phải.",
+          "Tuân thủ nội quy của khu dân cư và các tiện ích chung."
+        ]
+      ]
+    },
+    {
+      "heading": "Số người ở và khách đến thăm",
+      "blocks": [
+        "Số người ở không được vượt quá số đã xác nhận trong đơn đặt phòng hoặc giới hạn tối đa của căn hộ.",
+        "Nếu có thêm người ở qua đêm, hãy liên hệ trước với KV và hoàn tất thủ tục đăng ký cần thiết.",
+        "Không tự ý cho thuê lại, cho mượn căn hộ, bán lại suất đặt phòng hay cho người khác quyền ra vào."
+      ]
+    },
+    {
+      "heading": "Cấm hút thuốc và phòng cháy",
+      "blocks": [
+        [
+          "Không hút thuốc trong nhà, kể cả thuốc lá điện tử.",
+          "Không dùng lửa trần khi chưa được phép, đốt pháo hoặc cất giữ chất dễ cháy, nổ hay vật liệu nguy hiểm.",
+          "Trước khi ra ngoài, hãy tắt bếp và các thiết bị điện không cần chạy liên tục.",
+          "Không che chắn, tháo dỡ hoặc làm hỏng thiết bị phòng cháy chữa cháy.",
+          "Bên có trách nhiệm phải chịu chi phí vệ sinh, sửa chữa phát sinh và các thiệt hại thực tế khác do vi phạm theo quy định pháp luật."
+        ]
+      ]
+    },
+    {
+      "heading": "Thuê thiết bị và dịch vụ bổ sung",
+      "blocks": [
+        "Mọi thiết bị thuê thêm và dịch vụ bổ sung đều do bạn tự chọn.",
+        "Chỉ dùng thiết bị thuê trong thời gian lưu trú và phạm vi đã thỏa thuận. Không tự ý cho mượn, cho thuê lại, bán hoặc sử dụng vào mục đích trái pháp luật.",
+        "Hãy làm theo hướng dẫn. Với xe đạp, ván trượt, thiết bị chụp ảnh và các dụng cụ tiềm ẩn rủi ro, hãy nắm rõ cách sử dụng và thực hiện biện pháp bảo hộ phù hợp.",
+        "Bên có trách nhiệm phải chịu thiệt hại thiết bị và tổn thất liên quan do sử dụng sai cách theo quy định pháp luật."
+      ]
+    },
+    {
+      "heading": "Xác minh danh tính và đăng ký lưu trú",
+      "blocks": [
+        "Mọi khách lưu trú phải xuất trình giấy tờ tùy thân xác thực, còn hiệu lực và phối hợp hoàn tất thủ tục đăng ký theo pháp luật Trung Quốc.",
+        "KV sẽ hỗ trợ khách nước ngoài đăng ký lưu trú theo quy định hiện hành.",
+        "Hãy đảm bảo thị thực, giấy phép cư trú và hoạt động của bạn tại Trung Quốc phù hợp với pháp luật hiện hành."
+      ]
+    },
+    {
+      "heading": "Hủy đặt phòng và hoàn tiền",
+      "blocks": [
+        "Chúng tôi hiểu lịch trình có thể thay đổi nên áp dụng chính sách hủy linh hoạt trước khi nhận phòng.",
+        "Bạn có thể yêu cầu hủy bất kỳ lúc nào trước giờ nhận phòng đã hẹn. Tỷ lệ hoàn tiền như sau:",
+        {
+          "when": "Thời gian còn lại đến giờ nhận phòng",
+          "rate": "Hoàn tiền",
+          "times": [
+            "Từ 72 giờ trở lên",
+            "Từ 48 đến dưới 72 giờ",
+            "Từ 24 đến dưới 48 giờ",
+            "Dưới 24 giờ"
+          ]
+        },
+        [
+          "Các mốc được tính theo giờ nhận phòng đã xác nhận trong đơn, theo giờ Bắc Kinh (UTC+8).",
+          "Tiền thường được hoàn về phương thức thanh toán ban đầu. Thời gian nhận tiền phụ thuộc vào đơn vị thanh toán và ngân hàng.",
+          "Nếu trả phòng sớm hoặc rút ngắn kỳ nghỉ sau khi nhận phòng, bạn và KV sẽ thỏa thuận việc hoàn tiền tùy tình hình thực tế.",
+          "Nếu KV phải hủy vì không thể cung cấp chỗ ở, KV sẽ hoàn toàn bộ phí dịch vụ chưa cung cấp và thực hiện các trách nhiệm theo luật.",
+          "Trong trường hợp bất khả kháng, khẩn cấp hoặc đặc biệt khác, hãy liên hệ KV để cùng tìm cách giải quyết.",
+          "Nếu số tiền khấu trừ vượt quá thiệt hại hợp lý được phép yêu cầu bồi thường, số tiền hoàn lại sẽ được điều chỉnh theo luật."
+        ]
+      ]
+    },
+    {
+      "heading": "Nhận và trả phòng",
+      "blocks": [
+        "Vui lòng nhận và trả phòng đúng giờ ghi trong xác nhận đặt phòng.",
+        "Nếu muốn nhận phòng sớm, trả phòng muộn hoặc ở thêm, hãy liên hệ trước với KV. Việc sắp xếp tùy thuộc vào tình trạng phòng trống.",
+        "Trước khi rời đi, hãy mang theo đồ cá nhân, trả thiết bị thuê, chìa khóa, thẻ ra vào và dọn căn hộ gọn gàng sau khi sử dụng."
+      ]
+    },
+    {
+      "heading": "Quyền riêng tư và tình huống khẩn cấp",
+      "blocks": [
+        "Chúng tôi tôn trọng quyền riêng tư và không vào không gian riêng của bạn khi không có lý do chính đáng.",
+        "Khi xảy ra hỏa hoạn, rò rỉ nước, hỏng thiết bị hay sự cố khác đe dọa con người hoặc tài sản, KV hoặc ban quản lý có thể thực hiện biện pháp khẩn cấp cần thiết trong khuôn khổ pháp luật.",
+        {
+          "label": "Số điện thoại khẩn cấp",
+          "phones": [
+            "Cảnh sát",
+            "Cứu hỏa",
+            "Cấp cứu"
+          ]
+        },
+        "Với các vấn đề lưu trú khác, vui lòng liên hệ KV qua các kênh chính thức."
+      ]
+    },
+    {
+      "heading": "Xác nhận đồng ý",
+      "blocks": [
+        "Trước khi hoàn tất đặt phòng, bạn cần đọc và xác nhận đồng ý với điều khoản đặt phòng, nội quy và chính sách hoàn tiền trên.",
+        "Các điều khoản này chịu sự điều chỉnh của pháp luật nước Cộng hòa Nhân dân Trung Hoa. Hai bên ưu tiên thương lượng nếu có tranh chấp. Nếu không đạt thỏa thuận, mỗi bên có thể yêu cầu giải quyết theo pháp luật.",
+        "Cảm ơn bạn đã trân trọng và giữ gìn KV’s Nest. Mong đây sẽ là góc riêng để bạn an tâm sinh hoạt, làm việc và khám phá Thành Đô."
+      ]
+    }
+  ]
+}

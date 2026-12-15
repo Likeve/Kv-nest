@@ -73,16 +73,6 @@
 .services-tabs{flex-direction:row;overflow-x:auto}.services-tab{white-space:nowrap}.services-panel + .services-panel{margin-top:40px}}
 .services-side .services-cta .btn{width:100%;justify-content:center;text-align:center}
 
-.terms-modal{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:24px}
-.terms-modal[hidden]{display:none}
-.terms-modal-backdrop{position:absolute;inset:0;background:#1b1610a0}
-.terms-modal-dialog{position:relative;z-index:1;width:min(560px,100%);background:var(--sand);border-radius:22px;padding:36px 32px;box-shadow:0 30px 90px #00000030;display:flex;flex-direction:column;gap:16px}
-.terms-modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:#27241f;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-.terms-modal-dialog h2{margin:0;font-size:28px;letter-spacing:-.03em;line-height:1.1}
-.terms-body{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6;color:#3b352d;max-height:40vh;overflow-y:auto;padding-right:4px}
-.terms-check{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#3b352d;cursor:pointer}
-.terms-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--tea);flex:none}
-.terms-modal-dialog .btn:disabled{opacity:.45;cursor:not-allowed}
 
 .host-social{margin-top:26px}
 .host-social-label{display:block;font-family:Manrope,sans-serif;font-size:12px;font-weight:650;color:var(--muted);text-transform:none;letter-spacing:.08em;margin-bottom:10px}
@@ -424,17 +414,6 @@
 .book-panel.drawer .summary .tiny{font-family:Manrope,sans-serif;font-size:12px;color:#8c8875}
 .book-panel.drawer .booking-contact-fields .field-error{font-family:Manrope,sans-serif}
 @media(max-width:760px){.book-panel.drawer{padding:0 20px 0}.book-panel.drawer .summary{padding:16px 20px 14px;margin:0 -20px 0}.book-panel.drawer .drawer-head h3{font-size:24px;line-height:32px}}
-.terms-modal-dialog{background:#f6f5f1;border:1px solid #e6e2d8;border-radius:24px;padding:36px 32px;gap:16px}
-.terms-modal-close{border:1px solid #d7cbc0;background:#fff;color:#5a2924}
-.terms-modal-dialog .eyebrow{font-family:'DM Mono',ui-monospace,SFMono-Regular,monospace;font-size:14px;line-height:22px;letter-spacing:0;color:#5a2924;text-transform:none;margin-bottom:0}
-.terms-modal-dialog h2{font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:32px;line-height:40px;letter-spacing:0;color:#5a2924}
-.terms-body{font-family:Manrope,sans-serif;font-size:14px;line-height:24px;letter-spacing:.28px;color:#615842}
-.terms-body p{font-family:Manrope,sans-serif;color:#615842;margin:0}
-.terms-check{font-family:Manrope,sans-serif;font-size:14px;line-height:24px;letter-spacing:.28px;color:#615842}
-.terms-check input{accent-color:#825d33}
-.terms-modal-dialog .btn{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;gap:8px;height:48px;padding:0 24px;border:0;border-radius:16px;background:#825d33;color:#fff}
-.terms-modal-dialog .btn:hover{background:#6f4e2a;transform:none}
-@media(max-width:600px){.terms-modal-dialog{padding:30px 22px}.terms-modal-dialog h2{font-size:26px;line-height:34px}}
 
 /* Contact QR modal */
 .qr-modal{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;padding:24px}

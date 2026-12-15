@@ -7,7 +7,7 @@ export default function GoogleAnalytics({ measurementId }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!measurementId || window.__kvnestGaInitialized) return;
+    if (pathname === "/host/confirm" || !measurementId || window.__kvnestGaInitialized) return;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
@@ -21,10 +21,10 @@ export default function GoogleAnalytics({ measurementId }) {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
     document.head.appendChild(script);
     window.__kvnestGaInitialized = true;
-  }, [measurementId]);
+  }, [measurementId, pathname]);
 
   useEffect(() => {
-    if (!measurementId || !window.gtag) return;
+    if (pathname === "/host/confirm" || !measurementId || !window.gtag) return;
     window.gtag("event", "page_view", {
       page_title: document.title,
       // Do not send query strings, which can contain private checkout session IDs.

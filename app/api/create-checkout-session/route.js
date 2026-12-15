@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { allAccepted, TERMS_VERSION } from "../../lib/booking-consent";
 import Stripe from "stripe";
 import { hasSupabaseOrders, upsertOrder } from "../../lib/supabase-orders";
 
@@ -22,6 +23,9 @@ export async function POST(req) {
 
   try {
     const body = await req.json();
+    if (body?.termsVersion !== TERMS_VERSION || !allAccepted(body?.acceptances)) {
+      return Response.json({ error: "Please confirm all three booking terms before paying." }, { status: 400 });
+    }
     const { checkin, checkout, guests, nights, base, services } = body || {};
     const email = String(body?.email || "").trim().toLowerCase();
     const primaryGuestName = String(body?.primaryGuestName || "").trim().replace(/\s+/gu, " ");
@@ -83,6 +87,12 @@ export async function POST(req) {
     }
 
     const orderMetadata = {
+      guest_locale: /^(en|zh-CN|zh-TW|ja|ko|fr|es|th|ms|vi)$/.test(String(body.locale)) ? String(body.locale) : "en",
+      terms_version: TERMS_VERSION,
+      terms_accepted_at: new Date().toISOString(),
+      accepted_terms: "true",
+      accepted_damage_and_safety: "true",
+      accepted_refund_policy: "true",
       order_number: orderNumber,
       checkin: String(checkin),
       checkout: String(checkout),

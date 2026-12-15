@@ -66,6 +66,7 @@ export async function GET(request) {
     }
 
     const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required";
+    const waitingForWebhook = paid && ["unpaid", "processing"].includes(storedOrder?.payment_status);
     const guestCount = Number.parseInt(metadata.guests, 10);
     const nights = Number.parseInt(metadata.nights, 10);
     return noStore({
@@ -78,8 +79,8 @@ export async function GET(request) {
         nights: Number.isFinite(nights) ? nights : null,
         currency: (session.currency || metadata.currency || "cny").toLowerCase(),
         total: Number.isFinite(session.amount_total) ? session.amount_total : Number.parseInt(metadata.amount_total, 10),
-        paymentStatus: storedOrder?.payment_status || (paid ? "paid" : session.status === "expired" ? "expired" : "processing"),
-        bookingStatus: storedOrder?.booking_status || (paid ? "needs_confirmation" : "awaiting_payment"),
+        paymentStatus: waitingForWebhook ? "paid" : storedOrder?.payment_status || (paid ? "paid" : session.status === "expired" ? "expired" : "processing"),
+        bookingStatus: waitingForWebhook ? "needs_confirmation" : storedOrder?.booking_status || (paid ? "needs_confirmation" : "awaiting_payment"),
         stripeMode: session.livemode ? "live" : "test",
         customerTimeZone: metadata.customer_timezone || "UTC",
         createdAt: storedOrder?.created_at || new Date(session.created * 1000).toISOString(),

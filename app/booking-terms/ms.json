@@ -1,0 +1,164 @@
+{
+  "title": "Terma tempahan dan peraturan penginapan",
+  "close": "Tutup",
+  "before": "Sebelum menempah",
+  "instructions": "Sila baca dan tandakan setiap kotak sebagai tanda persetujuan untuk meneruskan.",
+  "checks": {
+    "terms": "Saya telah membaca dan bersetuju dengan **terma tempahan dan peraturan penginapan**.",
+    "care": "Saya faham tanggungjawab saya berkaitan **kerosakan harta benda, penyalahgunaan peralatan dan keselamatan diri**.",
+    "refund": "Saya telah membaca dan menerima **polisi pembatalan dan bayaran balik**."
+  },
+  "pay": "Teruskan ke pembayaran",
+  "pending": "Membuka halaman pembayaran…",
+  "error": "Halaman pembayaran tidak dapat dibuka. Sila cuba lagi.",
+  "intro": "Selamat datang ke KV’s Nest. Kami mahu anda berasa selesa dan selamat serta menikmati privasi sepanjang penginapan. Sila baca terma ini sebelum menempah bagi menjaga hak kedua-dua pihak dan memastikan tetamu seterusnya turut menikmati penginapan yang menyenangkan.",
+  "sections": [
+    {
+      "heading": "Penjagaan harta dan ganti rugi",
+      "blocks": [
+        [
+          "Jaga perabot, perkakas elektrik, hiasan, kelengkapan tetap, peralatan dapur dan pejabat serta peralatan sewaan.",
+          "Dapatkan izin KV selaku pemilik sebelum membuka, mengubah suai, mengalihkan atau mengeluarkan kelengkapan tetap.",
+          "Jika perbuatan, kecuaian atau penggunaan yang tidak betul oleh anda atau pelawat anda menyebabkan kerosakan, kehilangan, kekotoran atau kegagalan fungsi, anda perlu menanggung kos pembaikan, pembersihan atau penggantian mengikut undang-undang.",
+          "Ganti rugi berdasarkan kerugian sebenar yang munasabah, dengan mengambil kira kos pembaikan, nilai barang dan susut nilai. Haus dan lusuh akibat penggunaan biasa tidak dikira.",
+          "Beritahu KV segera jika ada kerosakan atau masalah supaya keadaan tidak bertambah buruk."
+        ]
+      ]
+    },
+    {
+      "heading": "Pematuhan undang-undang",
+      "blocks": [
+        "Semua tetamu dan pelawat mesti mematuhi undang-undang serta peraturan semasa Republik Rakyat China.",
+        "Sebarang kegiatan menyalahi undang-undang dilarang, termasuk perjudian haram, kesalahan berkaitan dadah, urus niaga seks haram, penipuan, keganasan serta perbuatan yang mengancam keselamatan awam atau melanggar hak orang lain.",
+        "Jika disyaki berlaku kesalahan, KV boleh menamatkan penginapan mengikut undang-undang dan melaporkannya kepada pihak berkuasa jika perlu. Pihak yang bertanggungjawab menanggung liabiliti dan kerugian berkaitan mengikut undang-undang."
+      ]
+    },
+    {
+      "heading": "Keselamatan diri dan tanggungjawab",
+      "blocks": [
+        [
+          "Ambil langkah berjaga-jaga yang munasabah untuk keselamatan diri dan mereka yang menginap bersama anda.",
+          "Patuhi arahan keselamatan semasa menggunakan perkakas elektrik, peralatan dapur, perabot dan kemudahan lain. Elakkan tindakan berbahaya.",
+          "Pihak yang bertanggungjawab menanggung liabiliti mengikut undang-undang atas kecederaan atau kerugian harta akibat kesilapan, salah guna, tindakan tetamu atau kegagalan mematuhi arahan keselamatan.",
+          "Jika KV telah memenuhi kewajipan keselamatan dan tiada liabiliti lain di sisi undang-undang, KV tidak menanggung kerugian akibat tindakan tetamu sendiri atau sebab lain yang bukan berpunca daripada KV.",
+          "Terma ini tidak mengetepikan atau mengehadkan kewajipan keselamatan atau tanggungjawab undang-undang KV yang lain.",
+          "Kami mengesyorkan insurans perjalanan, perubatan atau kemalangan diri yang sesuai."
+        ]
+      ]
+    },
+    {
+      "heading": "Barang peribadi dan berharga",
+      "blocks": [
+        "Simpan wang tunai, pasport, peranti elektronik, barang berharga dan barangan peribadi lain dengan selamat.",
+        "Tutup pintu dan tingkap serta kunci pintu apabila keluar. Jangan kongsi kod pintu atau maklumat akses dengan orang yang tidak berkenaan.",
+        "Tanggungjawab atas kehilangan atau kecurian akibat kecuaian menjaga barang ditentukan mengikut undang-undang."
+      ]
+    },
+    {
+      "heading": "Waktu tenang dan kejiranan",
+      "blocks": [
+        "KV’s Nest terletak di kawasan kediaman. Sila hormati jiran dan jaga ketenteraman bersama.",
+        [
+          "Kami menggalakkan suasana tenang dari pukul 10 malam hingga 8 pagi.",
+          "Pesta, perhimpunan besar dan aktiviti yang terlalu bising tidak dibenarkan.",
+          "Anda dialu-alukan bekerja dari jauh, mengadakan mesyuarat video dan menghasilkan kandungan. Pastikan bunyi tidak mengganggu jiran.",
+          "Patuhi peraturan pengurusan kediaman dan kemudahan bersama."
+        ]
+      ]
+    },
+    {
+      "heading": "Bilangan tetamu dan pelawat",
+      "blocks": [
+        "Bilangan tetamu tidak boleh melebihi jumlah yang disahkan dalam tempahan atau had maksimum apartmen.",
+        "Jika ada tetamu tambahan yang ingin bermalam, hubungi KV terlebih dahulu dan lengkapkan pendaftaran yang diperlukan.",
+        "Jangan sewakan semula, pinjamkan apartmen, jual semula tempahan atau berikan akses kepada orang lain tanpa izin."
+      ]
+    },
+    {
+      "heading": "Larangan merokok dan keselamatan kebakaran",
+      "blocks": [
+        [
+          "Dilarang merokok atau menggunakan vape di dalam apartmen.",
+          "Api terbuka tanpa kebenaran, bunga api, mercun dan penyimpanan bahan mudah terbakar, letupan atau berbahaya dilarang.",
+          "Matikan dapur dan peralatan elektrik yang tidak perlu terus beroperasi sebelum keluar.",
+          "Jangan halang, tanggalkan atau rosakkan peralatan keselamatan kebakaran.",
+          "Pihak yang bertanggungjawab menanggung kos pembersihan tambahan, pembaikan dan kerugian sebenar lain akibat pelanggaran peraturan mengikut undang-undang."
+        ]
+      ]
+    },
+    {
+      "heading": "Sewaan peralatan dan perkhidmatan tambahan",
+      "blocks": [
+        "Semua peralatan dan perkhidmatan tambahan adalah pilihan.",
+        "Gunakan peralatan sewaan hanya semasa penginapan dan untuk tujuan yang dipersetujui. Jangan pinjamkan, sewakan semula atau jual tanpa izin, atau gunakan untuk kegiatan haram.",
+        "Ikut arahan penggunaan. Pastikan anda tahu cara menggunakan basikal, papan selaju, peralatan fotografi dan peralatan lain yang berisiko serta ambil langkah keselamatan yang sesuai.",
+        "Pihak yang bertanggungjawab menanggung kerosakan dan kerugian berkaitan akibat salah guna mengikut undang-undang."
+      ]
+    },
+    {
+      "heading": "Pengesahan identiti dan pendaftaran",
+      "blocks": [
+        "Semua tetamu mesti mengemukakan dokumen pengenalan yang tulen dan sah serta membantu melengkapkan pendaftaran penginapan yang diwajibkan oleh undang-undang China.",
+        "KV akan membantu tetamu asing mendaftar mengikut peraturan yang berkenaan.",
+        "Pastikan visa, permit kediaman dan aktiviti anda di China mematuhi undang-undang semasa."
+      ]
+    },
+    {
+      "heading": "Pembatalan dan bayaran balik",
+      "blocks": [
+        "Kami faham rancangan perjalanan boleh berubah. Sebab itu kami menawarkan pembatalan yang fleksibel sebelum daftar masuk.",
+        "Anda boleh memohon pembatalan pada bila-bila masa sebelum waktu daftar masuk yang dijadualkan. Kadar bayaran balik adalah seperti berikut:",
+        {
+          "when": "Baki masa sebelum daftar masuk",
+          "rate": "Bayaran balik",
+          "times": [
+            "72 jam atau lebih",
+            "48 jam hingga kurang daripada 72 jam",
+            "24 jam hingga kurang daripada 48 jam",
+            "Kurang daripada 24 jam"
+          ]
+        },
+        [
+          "Semua kiraan berdasarkan waktu daftar masuk yang disahkan dalam tempahan, mengikut waktu Beijing (UTC+8).",
+          "Bayaran biasanya dikembalikan melalui kaedah pembayaran asal. Tempohnya bergantung pada penyedia pembayaran dan bank anda.",
+          "Jika anda memendekkan penginapan selepas daftar masuk, bayaran balik akan dibincangkan bersama KV mengikut keadaan.",
+          "Jika KV membatalkan tempahan kerana tidak dapat menyediakan penginapan, KV akan memulangkan sepenuhnya bayaran bagi perkhidmatan yang tidak diberikan dan menunaikan tanggungjawab undang-undang.",
+          "Hubungi KV untuk berbincang jika berlaku keadaan di luar kawalan, kecemasan atau situasi luar biasa lain.",
+          "Jika potongan melebihi kerugian munasabah yang boleh dituntut secara sah, bayaran balik akan diselaraskan mengikut undang-undang."
+        ]
+      ]
+    },
+    {
+      "heading": "Daftar masuk dan daftar keluar",
+      "blocks": [
+        "Ikut waktu yang dinyatakan dalam pengesahan tempahan.",
+        "Untuk daftar masuk awal, daftar keluar lewat atau melanjutkan penginapan, hubungi KV terlebih dahulu. Permintaan bergantung pada kekosongan.",
+        "Sebelum keluar, bawa semua barang peribadi, pulangkan peralatan sewaan, kunci dan kad akses serta tinggalkan apartmen dalam keadaan kemas selepas penggunaan biasa."
+      ]
+    },
+    {
+      "heading": "Privasi dan kecemasan",
+      "blocks": [
+        "Kami menghormati privasi anda dan tidak akan memasuki ruang peribadi anda tanpa sebab yang munasabah.",
+        "Jika berlaku kebakaran, kebocoran air, kerosakan peralatan atau kecemasan lain yang mengancam keselamatan orang atau harta benda, KV atau pihak pengurusan boleh mengambil tindakan yang perlu setakat yang dibenarkan undang-undang.",
+        {
+          "label": "Nombor kecemasan",
+          "phones": [
+            "Polis",
+            "Bomba dan penyelamat",
+            "Ambulans"
+          ]
+        },
+        "Untuk urusan penginapan lain, hubungi KV melalui saluran rasmi."
+      ]
+    },
+    {
+      "heading": "Persetujuan",
+      "blocks": [
+        "Sebelum melengkapkan tempahan, baca dan sahkan persetujuan anda terhadap terma tempahan, peraturan penginapan dan polisi bayaran balik di atas.",
+        "Undang-undang Republik Rakyat China terpakai. Kedua-dua pihak hendaklah cuba menyelesaikan pertikaian secara baik terlebih dahulu. Jika tiada persetujuan, kedua-duanya boleh menggunakan saluran penyelesaian yang sah.",
+        "Terima kasih kerana menjaga KV’s Nest. Semoga anda menemui ruang peribadi yang tenang untuk tinggal, bekerja dan meneroka Chengdu."
+      ]
+    }
+  ]
+}

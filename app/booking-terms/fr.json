@@ -1,0 +1,164 @@
+{
+  "title": "Conditions de réservation et règlement intérieur",
+  "close": "Fermer",
+  "before": "Avant de réserver",
+  "instructions": "Veuillez lire et accepter chacun des points suivants pour continuer.",
+  "checks": {
+    "terms": "J’ai lu et j’accepte les **conditions de réservation et le règlement intérieur**.",
+    "care": "Je comprends mes responsabilités en matière de **dégâts matériels, de mauvaise utilisation des équipements et de sécurité personnelle**.",
+    "refund": "J’ai lu et j’accepte les **conditions d’annulation et de remboursement**."
+  },
+  "pay": "Passer au paiement",
+  "pending": "Redirection vers le paiement…",
+  "error": "Impossible d’ouvrir la page de paiement. Veuillez réessayer.",
+  "intro": "Bienvenue chez KV’s Nest. Nous souhaitons que vous puissiez profiter d’un séjour confortable et sûr, en toute intimité. Pour préserver les droits de chacun et accueillir les prochains voyageurs dans de bonnes conditions, merci de lire ces règles avant de réserver.",
+  "sections": [
+    {
+      "heading": "Entretien et dommages matériels",
+      "blocks": [
+        [
+          "Prenez soin du mobilier, des appareils, des objets décoratifs, des installations fixes, des ustensiles de cuisine, du matériel de bureau et des équipements loués.",
+          "Demandez l’accord de KV, propriétaire des lieux, avant de démonter, modifier, déplacer ou retirer une installation fixe.",
+          "Si vous ou vos visiteurs causez des dégâts, des pertes, des salissures ou une panne par négligence, mauvaise utilisation ou tout autre acte, les frais de réparation, de nettoyage ou de remplacement vous incombent dans les conditions prévues par la loi.",
+          "L’indemnisation tient compte des pertes réelles et raisonnables, du coût des réparations, de la valeur du bien et de sa dépréciation. L’usure normale est exclue.",
+          "Signalez rapidement à KV tout dégât ou dysfonctionnement pour éviter qu’il ne s’aggrave."
+        ]
+      ]
+    },
+    {
+      "heading": "Respect de la loi",
+      "blocks": [
+        "Voyageurs et visiteurs doivent respecter la législation et la réglementation en vigueur en République populaire de Chine.",
+        "Toute activité illicite est interdite, notamment les jeux d’argent illégaux, les infractions liées aux stupéfiants, les transactions sexuelles illégales, la fraude, les violences et toute atteinte à la sécurité publique ou aux droits d’autrui.",
+        "En cas de soupçon d’infraction, KV peut légalement mettre fin au séjour et, si nécessaire, prévenir les autorités. La partie responsable répond des conséquences juridiques et des pertes conformément à la loi."
+      ]
+    },
+    {
+      "heading": "Sécurité et responsabilité",
+      "blocks": [
+        [
+          "Veillez avec une prudence raisonnable à votre sécurité et à celle des personnes qui vous accompagnent.",
+          "Respectez les consignes de sécurité des appareils, du matériel de cuisine, du mobilier et des autres installations. Évitez toute manipulation dangereuse.",
+          "En cas de blessure ou de perte matérielle due à une faute, un geste, une mauvaise utilisation ou un manquement aux consignes de la part d’un voyageur, la responsabilité incombe à la partie en cause selon la loi.",
+          "Si KV a rempli ses obligations légales de sécurité et qu’aucune autre responsabilité légale ne lui incombe, KV ne répond pas des pertes dues aux actes des voyageurs ou à d’autres causes qui ne lui sont pas imputables.",
+          "Ces conditions n’excluent ni ne limitent les obligations de sécurité ni les autres responsabilités légales de KV.",
+          "Nous vous conseillons de souscrire une assurance voyage, santé ou accidents adaptée."
+        ]
+      ]
+    },
+    {
+      "heading": "Effets personnels et objets de valeur",
+      "blocks": [
+        "Gardez en lieu sûr votre argent, votre passeport, vos appareils électroniques et vos autres biens personnels.",
+        "En sortant, fermez portes et fenêtres et verrouillez la porte d’entrée. Ne communiquez pas les codes ou moyens d’accès à des tiers non autorisés.",
+        "En cas de perte ou de vol lié à un manque de vigilance, la responsabilité est établie conformément à la loi."
+      ]
+    },
+    {
+      "heading": "Calme et respect du voisinage",
+      "blocks": [
+        "KV’s Nest se trouve dans une résidence. Merci de respecter le voisinage et les espaces communs.",
+        [
+          "Merci de privilégier le calme de 22 h à 8 h.",
+          "Les fêtes, les grands rassemblements et les activités trop bruyantes sont interdits.",
+          "Télétravail, visioconférences et création de contenu sont les bienvenus à volume raisonnable.",
+          "Respectez le règlement de la résidence et des équipements collectifs."
+        ]
+      ]
+    },
+    {
+      "heading": "Nombre de voyageurs et visiteurs",
+      "blocks": [
+        "Ne dépassez ni le nombre de personnes indiqué sur la réservation ni la capacité maximale du logement.",
+        "Si une personne supplémentaire souhaite passer la nuit, contactez KV à l’avance et effectuez les formalités d’enregistrement requises.",
+        "Sans autorisation, vous ne pouvez ni sous-louer ou prêter le logement, ni revendre le séjour ou donner accès à un tiers."
+      ]
+    },
+    {
+      "heading": "Tabac et sécurité incendie",
+      "blocks": [
+        [
+          "Il est interdit de fumer ou de vapoter à l’intérieur.",
+          "Les flammes nues non autorisées, les feux d’artifice, les pétards et le stockage de produits inflammables, explosifs ou dangereux sont interdits.",
+          "Avant de sortir, éteignez les feux de cuisson et les appareils qui n’ont pas besoin de rester allumés.",
+          "Ne masquez pas, ne démontez pas et n’endommagez pas les dispositifs de sécurité incendie.",
+          "La partie responsable prend en charge, conformément à la loi, les frais supplémentaires de nettoyage et de réparation et les autres pertes réelles dues à une infraction à ces règles."
+        ]
+      ]
+    },
+    {
+      "heading": "Location de matériel et services en option",
+      "blocks": [
+        "La location de matériel et les services supplémentaires sont entièrement facultatifs.",
+        "Utilisez le matériel loué uniquement pendant le séjour convenu et aux fins prévues. Ne le prêtez, ne le sous-louez et ne le vendez pas sans autorisation. Tout usage illégal est interdit.",
+        "Suivez les notices. Pour les vélos, skateboards, appareils photo et autres équipements présentant un risque, familiarisez-vous avec leur fonctionnement et prenez les précautions nécessaires.",
+        "La partie responsable répond légalement des dommages et pertes liés à une mauvaise utilisation."
+      ]
+    },
+    {
+      "heading": "Identité et enregistrement du séjour",
+      "blocks": [
+        "Chaque voyageur doit présenter une pièce d’identité authentique et valide et participer aux formalités d’enregistrement prévues par la loi chinoise.",
+        "KV accompagne les voyageurs étrangers dans ces démarches conformément aux règles applicables.",
+        "Vérifiez que votre visa, votre titre de séjour et vos activités en Chine sont conformes à la législation en vigueur."
+      ]
+    },
+    {
+      "heading": "Annulation et remboursement",
+      "blocks": [
+        "Vos projets peuvent changer. Nous proposons donc des conditions souples avant votre arrivée.",
+        "Vous pouvez demander l’annulation à tout moment avant l’heure d’arrivée prévue. Le remboursement dépend du délai restant :",
+        {
+          "when": "Délai avant l’arrivée",
+          "rate": "Remboursement",
+          "times": [
+            "72 h ou plus",
+            "De 48 h à moins de 72 h",
+            "De 24 h à moins de 48 h",
+            "Moins de 24 h"
+          ]
+        },
+        [
+          "Le calcul se fait à partir de l’heure d’arrivée confirmée, à l’heure de Pékin (UTC+8).",
+          "Le remboursement s’effectue en principe sur le moyen de paiement initial. Le délai dépend du prestataire de paiement et de votre banque.",
+          "Après votre arrivée, tout remboursement en cas de départ anticipé ou de séjour écourté se discute avec KV au cas par cas.",
+          "Si KV doit annuler faute de pouvoir assurer l’hébergement, KV rembourse intégralement les prestations non fournies et assume ses obligations légales.",
+          "En cas de force majeure, d’urgence ou de situation exceptionnelle, contactez KV pour en discuter.",
+          "Si la retenue dépasse les pertes raisonnables dont la loi permet de demander réparation, le remboursement sera ajusté en conséquence."
+        ]
+      ]
+    },
+    {
+      "heading": "Arrivée et départ",
+      "blocks": [
+        "Respectez les horaires indiqués dans votre confirmation.",
+        "Pour arriver plus tôt, partir plus tard ou prolonger votre séjour, contactez KV à l’avance. Ces possibilités dépendent des disponibilités.",
+        "Avant de partir, emportez vos affaires, rendez le matériel loué, les clés et les badges, et laissez le logement raisonnablement propre et rangé."
+      ]
+    },
+    {
+      "heading": "Vie privée et urgences",
+      "blocks": [
+        "Nous respectons votre intimité et n’entrons pas dans votre espace privé sans motif valable.",
+        "En cas d’incendie, de fuite, de panne ou d’autre urgence menaçant les personnes ou les biens, KV ou le personnel de la résidence peut prendre les mesures nécessaires dans les limites de la loi.",
+        {
+          "label": "Numéros d’urgence",
+          "phones": [
+            "Police",
+            "Pompiers",
+            "Urgences médicales"
+          ]
+        },
+        "Pour tout autre problème, contactez KV par les canaux officiels."
+      ]
+    },
+    {
+      "heading": "Acceptation des conditions",
+      "blocks": [
+        "Avant de réserver, vous devez lire et accepter ces conditions de réservation, le règlement intérieur et les règles de remboursement.",
+        "Le droit de la République populaire de Chine s’applique. En cas de différend, les parties privilégieront un accord amiable. À défaut, chacune pourra exercer les recours prévus par la loi.",
+        "Merci de prendre soin de KV’s Nest. Nous espérons que vous trouverez ici un véritable chez-vous à Chengdu pour vivre, travailler et découvrir la ville en toute sérénité."
+      ]
+    }
+  ]
+}

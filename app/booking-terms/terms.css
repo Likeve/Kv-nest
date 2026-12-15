@@ -1,0 +1,164 @@
+.booking-terms {
+  --pad: clamp(20px, 4vw, 36px);
+  --accent: #80572c;
+  --rule: #e2dbcf;
+  width: min(720px, 94vw);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px;
+  background: #f8f7f3;
+  color: #4d453a;
+  box-shadow: 0 24px 80px #251a1240;
+  font: 15px/1.72 Manrope, sans-serif;
+  overflow-wrap: anywhere;
+}
+.booking-terms::backdrop { background: #20191199; backdrop-filter: blur(4px); }
+.booking-terms form {
+  height: min(860px, 90vh);
+  height: min(860px, 90dvh);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.booking-terms button { padding: 0; border: 0; color: var(--accent); background: none; }
+.booking-terms p { color: inherit; }
+.booking-terms header { padding: 26px var(--pad) 14px; border-bottom: 1px solid var(--rule); }
+.booking-terms h2, .booking-terms legend {
+  font: 700 clamp(23px, 4.6vw, 32px)/1.22 "Bodoni 72", "Libre Bodoni", Georgia, serif;
+  color: var(--tea);
+  letter-spacing: 0;
+}
+.booking-terms h2 { padding-right: 46px; }
+.booking-terms small { display: block; color: #766854; font: 500 13px/1.45 Manrope, sans-serif; margin-top: 4px; }
+#termsClose {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--tea);
+  border-radius: 50%;
+  font: 24px/1 Arial, sans-serif;
+}
+.terms-jumps { display: flex; gap: 4px 22px; flex-wrap: wrap; margin-top: 10px; }
+.terms-jumps button, .terms-progress {
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #c4ad90;
+  text-align: left;
+}
+.terms-jumps button { padding-block: 4px; }
+.terms-body {
+  padding: 22px var(--pad) 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 18px;
+  background: #fffefa;
+}
+.terms-body:focus-visible { outline: 2px solid #ab886666; outline-offset: -2px; }
+.terms-body section, .terms-body fieldset { outline: none; }
+.terms-body section { margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 24px; }
+.terms-body h3 {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  color: var(--tea);
+  font: 700 19px/1.4 Manrope, sans-serif;
+  letter-spacing: 0;
+}
+.terms-body h3 span { font: 500 15px/1.4 "DM Mono", monospace; color: var(--accent); }
+.terms-body h3 small { grid-column: 2; margin-top: 1px; }
+.terms-body section > * + * { margin-top: 12px; }
+.terms-body ul { margin-bottom: 0; padding-left: 1.25em; }
+.terms-body li { padding-left: .25em; }
+.terms-body li + li { margin-top: 8px; }
+.terms-body li::marker { color: var(--accent); }
+.terms-refunds { width: 100%; border-spacing: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.terms-refunds th, .terms-refunds td { text-align: left; padding: 10px 16px; line-height: 1.5; }
+.terms-refunds thead { background: #efe9dd; color: var(--tea); font-size: 14px; }
+.terms-refunds tbody th { font-weight: 500; }
+.terms-refunds tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.terms-refunds tr > :last-child { width: 28%; text-align: right; overflow-wrap: normal; }
+.terms-refunds td { font: 500 16px "DM Mono", monospace; color: var(--tea); }
+.terms-phones { padding: 16px; border-radius: 14px; background: #f5f1e9; }
+.terms-phones dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 0; }
+.terms-phones dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; font-size: 13px; }
+.terms-phones dd { margin: 0; font: 500 20px "DM Mono", monospace; color: var(--tea); }
+.booking-terms fieldset {
+  min-width: 0;
+  margin: 30px 0 0;
+  padding: 20px;
+  border: 1px solid #d8c7af;
+  border-radius: 16px;
+  background: #f7f3ec;
+}
+.booking-terms legend { float: left; width: 100%; font-size: 25px; padding: 0; }
+.booking-terms fieldset p { clear: both; padding: 6px 0 14px; font-size: 14px; }
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  line-height: 1.6;
+}
+.terms-check:last-child { padding-bottom: 0; }
+.terms-check strong { color: var(--tea); }
+.terms-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+.booking-terms footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 16px var(--pad);
+  border-top: 1px solid var(--rule);
+  background: inherit;
+}
+.booking-terms footer p { grid-column: 1/-1; color: #9d3422; font-size: 14px; }
+.terms-progress { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.terms-progress span { flex: none; font: 500 13px "DM Mono", monospace; }
+#termsNext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: white;
+  font: 700 14px/1.45 Manrope, sans-serif;
+}
+#termsNext:enabled:hover { background: #704922; }
+#termsNext:disabled { background: #dfdad1; color: #665e51; cursor: not-allowed; }
+#termsNext svg { flex: none; }
+@media (max-width: 600px) {
+  .booking-terms { width: 100vw; border-radius: 20px 20px 0 0; margin-bottom: 0; }
+  .booking-terms form { height: 94vh; height: 94dvh; }
+  .booking-terms header { padding-block: 18px 10px; }
+  #termsClose { top: 12px; right: 14px; }
+  .terms-jumps { column-gap: 14px; line-height: 1.4; }
+  .terms-body h3 { font-size: 17px; }
+  .terms-refunds th, .terms-refunds td { font-size: 14px; padding: 10px; }
+  .booking-terms fieldset { padding: 16px; }
+  .booking-terms footer { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); gap: 10px; grid-template-columns: 2fr 3fr; }
+  .terms-progress { flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; line-height: 1.4; }
+  #termsNext { padding: 10px; }
+}
+@media (max-height: 490px) {
+  .booking-terms form { height: 98vh; height: 98dvh; }
+  .booking-terms header, .booking-terms footer { padding-block: 6px; }
+  .booking-terms h2 { font-size: 19px; }
+  .booking-terms header small { display: none; }
+  .terms-jumps { margin-top: 0; }
+  #termsClose { top: 5px; }
+}

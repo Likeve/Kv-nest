@@ -1,10 +1,11 @@
+import { notifyPaidBooking } from "../../lib/booking-mail.js";
 import Stripe from "stripe";
 import {
   hasSupabaseOrders,
   orderRecordFromCheckoutSession,
   updateOrderPaymentStatus,
   upsertOrder,
-} from "../../lib/supabase-orders";
+} from "../../lib/supabase-orders.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -62,7 +63,13 @@ export async function POST(request) {
       }
 
       const record = orderRecordFromCheckoutSession(session, overrides);
-      if (record) await upsertOrder(record);
+      if (record) {
+        await upsertOrder(record);
+        // Only signed, successful payment events may initiate delivery.
+        if (record.payment_status === "paid") {
+          await notifyPaidBooking(session.id, session.metadata?.guest_locale);
+        }
+      }
     } else if (event.type === "charge.refunded") {
       const charge = event.data.object;
       const paymentIntentId = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;

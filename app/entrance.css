@@ -84,7 +84,6 @@
   #kv-nest dialog[open],
   #kv-nest .plans-modal:not([hidden]) .plans-modal-dialog,
   #kv-nest .custom-modal:not([hidden]) .custom-modal-dialog,
-  #kv-nest .terms-modal:not([hidden]) .terms-modal-dialog,
   #kv-nest .dm-pop:not([hidden]),
   #kv-nest .lang-menu.open,
   #kv-nest .mobile-nav.open {

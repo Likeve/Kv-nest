@@ -153,3 +153,41 @@ export function maskEmail(email) {
   if (!local || !domain) return "";
   return `${local.slice(0, 1)}•••@${domain}`;
 }
+
+export async function getNotificationOrder(sessionId) {
+  const query = new URLSearchParams({
+    select: ORDER_SELECT + ",guest_email_sent_at,host_email_sent_at,host_review_token,host_review_expires_at",
+    stripe_checkout_session_id: "eq." + sessionId,
+    payment_status: "eq.paid",
+    booking_status: "in.(needs_confirmation,confirmed)",
+  });
+  const rows = await (await supabaseRequest(`orders?${query}`)).json();
+  return rows[0];
+}
+
+export async function markMailSent(orderNumber, recipient) {
+  const column = recipient === "host" ? "host_email_sent_at" : "guest_email_sent_at";
+  const query = new URLSearchParams({ order_number: "eq." + orderNumber, [column]: "is.null" });
+  await supabaseRequest(`orders?${query}`, {
+    method: "PATCH",
+    body: JSON.stringify({ [column]: new Date().toISOString() }),
+  });
+}
+
+// A conditional UPDATE consumes the token atomically. Previewing is read-only.
+export async function reviewBooking(token, confirm) {
+  const query = new URLSearchParams({
+    select: "order_number,primary_guest_name,checkin_date,checkout_date,guest_count,nights,amount_total,currency,stripe_mode,booking_status",
+    host_review_token: "eq." + token,
+    host_review_expires_at: "gt." + new Date().toISOString(),
+    payment_status: "eq.paid",
+    booking_status: "eq.needs_confirmation",
+  });
+  const response = await supabaseRequest(`orders?${query}`, confirm ? {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ booking_status: "confirmed", updated_at: new Date().toISOString() }),
+  } : {});
+  const rows = await response.json();
+  return rows[0];
+}

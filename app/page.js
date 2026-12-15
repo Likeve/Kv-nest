@@ -8,6 +8,7 @@ import { apartmentMarkup, initializeApartmentTabs } from "./apartment";
 import { initializeEntrance } from "./entrance";
 import { initializeSmoothScroll } from "./smooth-scroll";
 import { curatedTranslations, stayLineTranslations } from "./localization";
+import { BookingTerms } from "./booking-terms/BookingTerms";
 import { OrderLookup } from "./order-lookup";
 import "./order-lookup.css";
 
@@ -123,18 +124,6 @@ export default function Page() {
               "el.textContent=money(+el.dataset.cnyNightly)+'/night'",
               "el.textContent=money(+el.dataset.cnyNightly)+(window.__kvnestDict&&window.__kvnestDict[document.documentElement.lang]&&window.__kvnestDict[document.documentElement.lang]['/night']||'/night')",
             );
-        }
-        if (src.includes("$('#bookingForm').onsubmit = function(e){")) {
-          src = src.replace(
-            "$('#bookingForm').onsubmit = function(e){\n    e.preventDefault();\n    var v = updatePrice();\n    if (!v.valid) return;\n    openTerms();\n  };",
-            "var checkBookingContact=function(){\n    var nameEl=$('#primaryGuestName'), emailEl=$('#bookingEmail');\n    var nameErr=$('#primaryGuestNameError'), emailErr=$('#bookingEmailError');\n    var name=nameEl?nameEl.value.trim():'', email=emailEl?emailEl.value.trim():'';\n    var nameOk=name.length>0 && /^[\\p{L}\\p{M} ]+$/u.test(name), emailOk=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n    if (nameErr) nameErr.textContent=nameOk?'':(name.length?'Please enter a valid primary guest name (letters only, no numbers or symbols).':'Please enter your primary guest name to continue.');\n    if (emailErr) emailErr.textContent=emailOk?'':(email.length?'Please enter a valid payment email address.':'Please enter your payment email to continue.');\n    if (!nameOk || !emailOk){\n      var target=!nameOk?nameEl:emailEl;\n      if (target){ target.scrollIntoView({behavior:'smooth',block:'center'}); target.focus({preventScroll:true}); }\n      return false;\n    }\n    return true;\n  };\n  [['primaryGuestName','primaryGuestNameError'],['bookingEmail','bookingEmailError']].forEach(function(pair){\n    var el=document.getElementById(pair[0]), errEl=document.getElementById(pair[1]);\n    if (el) el.addEventListener('input', function(){ if (errEl) errEl.textContent=''; });\n  });\n  $('#bookingForm').onsubmit = function(e){\n    e.preventDefault();\n    var v = updatePrice();\n    if (!v.valid) return;\n    if (!checkBookingContact()) return;\n    openTerms();\n  };",
-          );
-        }
-        if (src.includes("function openTerms()") && src.includes("create-checkout-session")) {
-          src = src.replace(
-            "var payload = {",
-            "var payload = { email: $('#bookingEmail').value.trim(), primaryGuestName: $('#primaryGuestName').value.trim(), customerTimeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',"
-          );
         }
         if (src.includes("function makePicker(cfg)")) {
           src = src
@@ -255,7 +244,7 @@ export default function Page() {
           }
           applyDateLanguage(lang);
         });
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        observer.observe(document.getElementById('kv-nest'), { childList: true, subtree: true, characterData: true });
         const reapply = window.__applyLang;
         window.__applyLang = function() { reapply(); applyAllAttributes(); applyDateLanguage(document.documentElement.lang); applyStayLine(document.documentElement.lang || 'en'); };
       })();`;
@@ -272,6 +261,7 @@ export default function Page() {
     <>
       <div id="kv-nest" ref={root} dangerouslySetInnerHTML={{ __html: heroBody }} />
       <OrderLookup />
+      <BookingTerms />
     </>
   );
 }

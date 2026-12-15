@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { localizedCopy, formatMoney } from "../../lib/order-copy";
+import { bookingMessages } from "../../lib/booking-messages";
+
 const translations = {
   en: { detail: "Order details", contact: "Contact KV", order: "Order number", payment: "Payment", reservation: "Reservation", checkin: "Check-in", checkout: "Check-out", guests: "Guests", nights: "Nights", total: "Total", paid: "Paid", processing: "Processing", awaiting: "Awaiting host confirmation", loading: "Loading your order…", failed: "We couldn’t load this order. Please use the link from your Stripe receipt or contact KV.", close: "Close", chat: "Chat with KV", wechat: "WeChat", whatsapp: "WhatsApp", email: "Email", today: "Your Chengdu stay starts today — welcome!", subtitle: "Your payment is confirmed. Your order details are ready below.", back: "Back" },
   "zh-CN": { detail: "订单详情", contact: "联系 KV", order: "订单号", payment: "付款状态", reservation: "预订状态", checkin: "入住日期", checkout: "退房日期", guests: "入住人数", nights: "入住晚数", total: "订单金额", paid: "已付款", processing: "处理中", awaiting: "等待房东确认", loading: "正在加载订单…", failed: "暂时无法加载此订单。请使用 Stripe 收据中的链接，或联系 KV。", close: "关闭", chat: "联系 KV", wechat: "微信", whatsapp: "WhatsApp", email: "电子邮件", today: "今天就是成都之约，欢迎你！", subtitle: "付款已确认，订单详情已为你准备好。", back: "返回" },
@@ -19,24 +22,16 @@ function getDaysUntil(checkin, timeZone) {
   return Math.max(0, Math.round((dayNumber(checkin) - dayNumber(today)) / 86400000));
 }
 
-function money(amount, currency, locale) {
-  if (!Number.isFinite(Number(amount))) return "—";
-  const code = String(currency || "cny").toLowerCase();
-  const divisor = ["jpy", "krw", "vnd"].includes(code) ? 1 : 100;
-  try { return new Intl.NumberFormat(locale, { style: "currency", currency: code.toUpperCase() }).format(amount / divisor); }
-  catch { return `${(amount / divisor).toFixed(divisor === 1 ? 0 : 2)} ${code.toUpperCase()}`; }
-}
-
-function stayDate(value, locale, timeZone) {
+function stayDate(value, locale) {
   if (!value) return "—";
-  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone }).format(new Date(`${value}T12:00:00Z`));
+  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai" }).format(new Date(`${value}T12:00:00Z`));
 }
 
 export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
   const [locale, setLocale] = useState("en");
   const [order, setOrder] = useState(null);
   const [error, setError] = useState(false);
-  const [welcomeOpen, setWelcomeOpen] = useState(true);
+  const [welcomeOpen, setWelcomeOpen] = useState(Boolean(sessionId));
   const [contactOpen, setContactOpen] = useState(false);
   const [channel, setChannel] = useState("");
   const confetti = useMemo(() => Array.from({ length: 58 }, (_, i) => {
@@ -51,23 +46,65 @@ export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
       rotate: `${(i * 53) % 360}deg`,
     };
   }), []);
-  const t = { ...(translations[locale] || translations.en) };
+  const labels = localizedCopy(locale);
+  const copy = bookingMessages(locale);
+  const t = { ...(translations[locale] || translations.en), detail: translations[locale]?.detail || labels.details, order: labels.orderNumber,
+    payment: labels.payment, reservation: labels.reservation, guests: labels.guests, nights: labels.nights,
+    checkin: labels.checkin, checkout: labels.checkout, total: translations[locale]?.total || labels.total, close: labels.close };
 
-  useEffect(() => { setLocale(document.documentElement.lang || "en"); }, []);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    let saved;
+    try { saved = localStorage.getItem("kvnest-lang"); } catch {}
+    const language = requested || saved || document.documentElement.lang;
+    if (localizedCopy(language) !== localizedCopy("en")) setLocale(language);
+  }, []);
+
   useEffect(() => {
     if (!sessionId && !orderNumber) { setError(true); return; }
-    let active = true;
-    const query = sessionId ? `session_id=${encodeURIComponent(sessionId)}` : `order=${encodeURIComponent(orderNumber)}`;
-    fetch(`/api/order-confirmation?${query}`, { cache: "no-store" })
-      .then(async (response) => { const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error); return data.order; })
-      .then((value) => { if (active) setOrder(value); })
-      .catch(() => { if (active) setError(true); });
-    return () => { active = false; };
+    const controller = new AbortController();
+    let reference = orderNumber;
+    let timer;
+    let loading = false;
+    let first = true;
+    let finished = false;
+    async function refresh() {
+      if (finished || loading || (!first && document.hidden)) return;
+      clearTimeout(timer);
+      loading = true;
+      // After the Stripe return, poll only the stored order, never Stripe.
+      const query = reference ? "order=" + encodeURIComponent(reference) : "session_id=" + encodeURIComponent(sessionId);
+      try {
+        const response = await fetch("/api/order-confirmation?" + query, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const { order: next } = await response.json();
+        if (controller.signal.aborted) return;
+        reference = next.orderNumber;
+        setOrder((previous) => previous?.paymentStatus === "paid" &&
+          ["unpaid", "processing"].includes(next.paymentStatus) ? previous : next);
+        finished = !["needs_confirmation", "awaiting_payment"].includes(next.bookingStatus)
+          || !["paid", "processing", "unpaid"].includes(next.paymentStatus);
+      } catch {
+        if (first && !controller.signal.aborted) { setError(true); finished = true; }
+      } finally {
+        loading = false;
+        first = false;
+        if (!finished && !controller.signal.aborted) timer = setTimeout(refresh, 15000);
+      }
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [sessionId, orderNumber]);
+  const showWelcome = welcomeOpen && order?.paymentStatus === "paid";
   useEffect(() => {
-    document.body.style.overflow = welcomeOpen || contactOpen ? "hidden" : "";
+    document.body.style.overflow = showWelcome || contactOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [welcomeOpen, contactOpen]);
+  }, [showWelcome, contactOpen]);
   useEffect(() => {
     const onKey = (event) => { if (event.key === "Escape") { if (channel) setChannel(""); else if (contactOpen) setContactOpen(false); else setWelcomeOpen(false); } };
     document.addEventListener("keydown", onKey);
@@ -86,17 +123,18 @@ export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
       {error ? <section className="order-state order-error"><h1>Order unavailable</h1><p>{t.failed}</p><a href="/">Return to Kv’s nest</a></section> : null}
       {order ? <section className="order-detail-card">
         <p className="order-eyebrow">YOUR STAY IN CHENGDU</p>
-        <div className="order-detail-top"><div><h1>{t.detail}</h1><p>{order.primaryGuestName ? `${order.primaryGuestName} · ` : ""}{order.orderNumber}</p></div><span className={`order-status ${order.paymentStatus === "paid" ? "is-paid" : ""}`}>{order.paymentStatus === "paid" ? t.paid : order.paymentStatus === "expired" ? "Expired" : t.processing}</span></div>
-        <div className="order-stay-dates"><div><span>{t.checkin}</span><strong>{stayDate(order.checkin, locale, order.customerTimeZone)}</strong></div><span className="order-date-arrow">→</span><div><span>{t.checkout}</span><strong>{stayDate(order.checkout, locale, order.customerTimeZone)}</strong></div></div>
+        <div className="order-detail-top"><div><h1>{t.detail}</h1><p>{order.primaryGuestName ? `${order.primaryGuestName} · ` : ""}{order.orderNumber}</p></div><span className={`order-status ${order.paymentStatus === "paid" ? "is-paid" : ""}`}>{labels.statuses[order.paymentStatus]}</span></div>
+        <div className="order-stay-dates"><div><span>{t.checkin}</span><strong>{stayDate(order.checkin, locale)}</strong></div><span className="order-date-arrow">→</span><div><span>{t.checkout}</span><strong>{stayDate(order.checkout, locale)}</strong></div></div>
         <dl className="order-detail-grid">
-          <div><dt>{t.order}</dt><dd>{order.orderNumber}</dd></div><div><dt>{t.reservation}</dt><dd>{order.bookingStatus === "needs_confirmation" ? t.awaiting : order.bookingStatus}</dd></div>
+          <div><dt>{t.order}</dt><dd>{order.orderNumber}</dd></div><div><dt>{t.reservation}</dt><dd aria-live="polite">{labels.statuses[order.bookingStatus]}</dd></div>
           <div><dt>{t.guests}</dt><dd>{order.guests ?? "—"}</dd></div><div><dt>{t.nights}</dt><dd>{order.nights ?? "—"}</dd></div>
-          <div><dt>{t.payment}</dt><dd>{order.paymentStatus === "paid" ? t.paid : t.processing}</dd></div><div><dt>{t.total}</dt><dd>{money(order.total, order.currency, locale)}</dd></div>
+          <div><dt>{t.payment}</dt><dd>{labels.statuses[order.paymentStatus]}</dd></div><div><dt>{t.total}</dt><dd>{formatMoney(order.total, order.currency, locale)}</dd></div>
         </dl>
-        <p className="order-detail-note">KV will confirm availability and share check-in details before your stay.</p>
+        {order.paymentStatus === "paid" && ["needs_confirmation", "confirmed"].includes(order.bookingStatus) &&
+          <p className="order-detail-note">{order.bookingStatus === "confirmed" ? copy.confirmed : copy.pending}</p>}
       </section> : null}
 
-      {welcomeOpen && sessionId && order && order.paymentStatus === "paid" ? <div className="welcome-overlay"><div className="welcome-confetti" aria-hidden="true">{confetti.map((p, i) => <i key={i} style={{ "--burst-x": p.x, "--burst-y": p.y, "--delay": p.delay, "--duration": p.duration, "--color": p.color, "--rotate": p.rotate }} />)}</div><section className="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      {showWelcome ? <div className="welcome-overlay"><div className="welcome-confetti" aria-hidden="true">{confetti.map((p, i) => <i key={i} style={{ "--burst-x": p.x, "--burst-y": p.y, "--delay": p.delay, "--duration": p.duration, "--color": p.color, "--rotate": p.rotate }} />)}</div><section className="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
         <button className="welcome-close" onClick={() => setWelcomeOpen(false)} aria-label={t.close}>×</button><div className="welcome-spark" aria-hidden="true">✳</div><p className="welcome-kicker">KV’S NEST · CHENGDU</p><h2 id="welcome-title">{welcomeTitle}</h2><p className="welcome-subtitle">{t.subtitle}</p>
         <div className="welcome-actions"><button className="welcome-secondary" onClick={() => setWelcomeOpen(false)}>{t.detail}</button><button className="welcome-primary" onClick={() => setContactOpen(true)}>{t.contact}<span aria-hidden="true">↗</span></button></div>
       </section></div> : null}
