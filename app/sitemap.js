@@ -1,4 +1,4 @@
-const siteUrl = "https://kvnest.vercel.app";
+const siteUrl = "https://www.kvnest.life";
 
 export default function sitemap() {
   return [
