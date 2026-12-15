@@ -1,13 +1,106 @@
-const nearbyImages = [
-  'IMG_4634.JPG','IMG_4677.JPG','IMG_4678.JPG','IMG_4679.JPG',
-  'IMG_4680.JPG','IMG_4681.JPG','IMG_4682.JPG','IMG_4684.JPG',
+const photoColumns = [
+  [
+    ['welcome-langli.jpg', 'Langli lifestyle district in Chengdu at night', '3 / 4'],
+    ['IMG_4680.JPG', 'Modern towers beyond a neighborhood park', '6 / 5'],
+    ['IMG_4682.JPG', 'An illuminated pagoda above a Chengdu avenue', '4 / 5'],
+    ['IMG_4677.JPG', 'A shopping center at a busy Chengdu intersection', '1 / 1'],
+    ['IMG_4634.JPG', 'A tree-lined street near Langli', '4 / 5'],
+  ],
+  [
+    ['IMG_4679.JPG', 'Glass towers against a bright blue sky', '5 / 4'],
+    ['IMG_4681.JPG', 'A golden pagoda at dusk', '5 / 9'],
+    ['IMG_4684.JPG', 'High-rise buildings along a Chengdu street', '4 / 5'],
+    ['IMG_4678.JPG', 'A Chengdu shopping street at twilight', '3 / 5'],
+  ],
 ];
+
+const photoSet = (repeat = false) => `
+  <div class="welcome-photo-set"${repeat ? ' aria-hidden="true"' : ''}>
+    ${photoColumns.map((photos) => `<div class="welcome-photo-column">
+      ${photos.map(([file, alt, ratio]) => `<img class="welcome-photo" src="/images/welcome/${file}" alt="${repeat ? '' : alt}" style="--photo-ratio:${ratio}" loading="lazy" decoding="async">`).join('')}
+    </div>`).join('')}
+  </div>`;
+
+export function initializeWelcome(root) {
+  const media = root?.querySelector(".welcome-media");
+  const waterfall = media?.querySelector(".welcome-waterfall");
+  const track = waterfall?.querySelector(".welcome-photo-track");
+  const photoSet = track?.firstElementChild;
+  if (!photoSet) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const pauseInput = media.querySelector(".welcome-motion input");
+  const duration = Number.parseFloat(getComputedStyle(track).animationDuration) * 1000;
+  let offset = 0;
+  let target = 0;
+  let frame = 0;
+  let last = 0;
+  let lastWheelAt = -Infinity;
+
+  const DAMPING_MS = 140;
+  const AUTO_RESUME_DELAY = 500;
+
+  function tick(now) {
+    const dt = Math.min(now - last, 100);
+    last = now;
+    const ease = 1 - Math.exp(-dt / DAMPING_MS);
+    const auto = now - lastWheelAt > AUTO_RESUME_DELAY;
+    const height = photoSet.getBoundingClientRect().height;
+    if (height > 0) {
+      if (auto && !pauseInput?.checked && duration > 0) target += height / duration * dt;
+      offset += (target - offset) * ease;
+      // Move the current and target offsets by the same number of loops, so
+      // a fast scroll keeps its direction even when it crosses the seam.
+      const completedLoops = Math.floor(offset / height) * height;
+      offset -= completedLoops;
+      target -= completedLoops;
+      track.style.transform = `translateY(${-offset}px)`;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function activate() {
+    if (frame) return;
+    const transform = getComputedStyle(track).transform;
+    offset = transform === "none" ? 0 : -new DOMMatrixReadOnly(transform).m42;
+    target = offset;
+    track.style.transform = `translateY(${-offset}px)`;
+    track.style.animation = "none";
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function onWheel(event) {
+    if (event.ctrlKey || !event.deltaY) return;
+    activate();
+    event.preventDefault();
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? waterfall.clientHeight : 1;
+    const delta = event.deltaY * scale;
+    lastWheelAt = performance.now();
+    target += delta;
+  }
+
+  waterfall.addEventListener("wheel", onWheel, { passive: false });
+
+  return () => {
+    cancelAnimationFrame(frame);
+    waterfall.removeEventListener("wheel", onWheel);
+    track.style.removeProperty("animation");
+    track.style.removeProperty("transform");
+  };
+}
 
 export const welcomeMarkup = `<section class="welcome-section" id="welcome" aria-labelledby="welcome-title">
   <div class="wrap welcome-grid">
     <div class="welcome-media">
-      <img class="welcome-photo" src="/images/welcome/welcome-langli.jpg" alt="Langli lifestyle district in Chengdu at night" width="472" height="662" loading="lazy">
-      <button type="button" class="nearby-btn" id="viewNearby">View more nearby places</button>
+      <label class="welcome-motion">
+        <input type="checkbox" aria-label="Pause photo gallery">
+        <svg class="welcome-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        <svg class="welcome-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>
+      </label>
+      <div class="welcome-waterfall">
+        <div class="welcome-photo-track">${photoSet()}${photoSet(true)}</div>
+      </div>
     </div>
     <div class="welcome-copy">
       <div class="welcome-eyebrow reveal-fade">01 / Welcome</div>
@@ -21,15 +114,4 @@ export const welcomeMarkup = `<section class="welcome-section" id="welcome" aria
       </div>
     </div>
   </div>
-  <dialog id="nearbyModal" class="nearby-modal" aria-label="Nearby places gallery">
-    <div class="nearby-modal-inner">
-      <div class="nearby-modal-head">
-        <h3>Nearby places</h3>
-        <button type="button" class="close" data-close="nearbyModal" aria-label="Close">&times;</button>
-      </div>
-      <div class="nearby-gallery">
-        ${nearbyImages.map(f=>`<img src="/images/welcome/${f}" alt="Nearby place" loading="lazy">`).join('')}
-      </div>
-    </div>
-  </dialog>
 </section>`;

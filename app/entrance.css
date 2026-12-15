@@ -56,18 +56,6 @@
   --entrance-duration: 900ms;
 }
 
-#kv-nest [data-entrance="photo"] {
-  --entrance-y: 0px;
-  --entrance-scale: 1.035;
-  --entrance-duration: 1100ms;
-}
-
-#kv-nest [data-entrance="thumbnail"] {
-  --entrance-y: 12px;
-  --entrance-scale: .97;
-  --entrance-duration: 650ms;
-}
-
 #kv-nest [data-entrance="card"] {
   --entrance-y: 24px;
   --entrance-scale: .99;
@@ -108,6 +96,70 @@
   }
 }
 
+#kv-nest .main-photo,
+#kv-nest .host-portrait {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+#kv-nest .main-photo > img,
+#kv-nest .main-photo::after,
+#kv-nest .host-portrait > img {
+  clip-path: inset(0 round var(--image-radius, var(--radius)));
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  #kv-nest [data-rf] > [data-rf-img],
+  #kv-nest .main-photo[data-rf]::after {
+    clip-path: inset(10% 7% 10% 7% round 0);
+    transition: clip-path 1.2s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  #kv-nest [data-rf] > [data-rf-img][data-in],
+  #kv-nest .main-photo[data-rf]:has(> [data-rf-img][data-in])::after {
+    clip-path: inset(0 round var(--image-radius, var(--radius)));
+  }
+
+  #kv-nest #heroImg,
+  #kv-nest #heroMain[data-rf]::after {
+    opacity: 0;
+    transition: clip-path 1.2s cubic-bezier(.2, .8, .2, 1), opacity .7s ease-out;
+  }
+
+  #kv-nest #heroImg[data-in],
+  #kv-nest #heroMain:has(> #heroImg[data-in])::after {
+    opacity: 1;
+  }
+
+  #kv-nest .hero-gallery .thumb {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease-out var(--thumb-delay, 0ms), visibility 0s var(--thumb-delay, 0ms);
+  }
+
+  #kv-nest .hero-gallery .thumb:nth-child(2) { --thumb-delay: 45ms; }
+  #kv-nest .hero-gallery .thumb:nth-child(3) { --thumb-delay: 90ms; }
+  #kv-nest .hero-gallery .thumb:nth-child(4) { --thumb-delay: 135ms; }
+
+  #kv-nest .hero-gallery[data-thumbs-in] .thumb {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #kv-nest #heroMain > :is(.hero-nav, .photo-label, .expand) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease-out, background .15s;
+  }
+
+  #kv-nest .hero-gallery[data-controls-in] #heroMain > :is(.hero-nav, .photo-label, .expand) {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 /* Individual transform properties preserve gallery navigation centering,
    carousel transforms, sticky layouts and existing button hover effects. */
 @keyframes nest-enter {
@@ -136,8 +188,7 @@
     --entrance-duration: 540ms;
   }
 
-  #kv-nest [data-entrance="surface"],
-  #kv-nest [data-entrance="photo"] { --entrance-y: 0px; }
+  #kv-nest [data-entrance="surface"] { --entrance-y: 0px; }
 
   #kv-nest [data-entrance="nav"] { --entrance-y: -4px; }
 

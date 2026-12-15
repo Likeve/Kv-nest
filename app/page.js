@@ -2,16 +2,80 @@
 
 import { useLayoutEffect, useRef } from "react";
 import content from "./content.json";
-import { welcomeMarkup } from "./welcome";
+import { heroCover, heroPhotos, heroThumbnails } from "./hero-gallery";
+import { welcomeMarkup, initializeWelcome } from "./welcome";
 import { apartmentMarkup, initializeApartmentTabs } from "./apartment";
 import { initializeEntrance } from "./entrance";
-import { curatedTranslations } from "./localization";
+import { initializeSmoothScroll } from "./smooth-scroll";
+import { curatedTranslations, stayLineTranslations } from "./localization";
 import { OrderLookup } from "./order-lookup";
 import "./order-lookup.css";
 
 let initialized = false;
 
+const contactQrModal = `
+<div class="qr-modal" id="qrModal" hidden>
+  <div class="qr-modal-backdrop" id="qrBackdrop"></div>
+  <div class="qr-modal-dialog" role="dialog" aria-modal="true" aria-label="Contact me">
+    <button type="button" class="qr-modal-close" id="qrClose" aria-label="Close">×</button>
+    <p class="eyebrow">Contact me</p>
+    <div class="qr-modal-panel" data-qr-panel="wechat">
+      <h2>WeChat</h2>
+      <p class="qr-modal-desc">Scan the QR code to connect with me on WeChat.</p>
+      <div class="qr-modal-code"><img src="/images/KV_WeChat_QR%201.svg" alt="WeChat QR code" loading="lazy"></div>
+    </div>
+    <div class="qr-modal-panel" data-qr-panel="whatsapp" hidden>
+      <h2>WhatsApp</h2>
+      <p class="qr-modal-desc">Scan the QR code to connect with me on WhatsApp.</p>
+      <div class="qr-modal-code"><img src="/images/KV_WhatsApp_QR%201.svg" alt="WhatsApp QR code" loading="lazy"></div>
+    </div>
+  </div>
+</div>`;
+
+function initializeContactQr() {
+  const modal = document.getElementById("qrModal");
+  if (!modal) return;
+  const closeButton = document.getElementById("qrClose");
+  const backdrop = document.getElementById("qrBackdrop");
+  let previousOverflow = "";
+
+  const open = (kind) => {
+    modal.querySelectorAll("[data-qr-panel]").forEach((panel) => {
+      panel.toggleAttribute("hidden", panel.dataset.qrPanel !== kind);
+    });
+    previousOverflow = document.body.style.overflow;
+    modal.removeAttribute("hidden");
+    document.body.style.overflow = "hidden";
+    closeButton?.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    modal.setAttribute("hidden", "");
+    document.body.style.overflow = previousOverflow;
+  };
+
+  document.querySelectorAll(".host-social-links .social-link").forEach((link) => {
+    const icon = link.querySelector("use");
+    const href = icon?.getAttribute("href") || icon?.getAttribute("xlink:href") || "";
+    const kind = href.includes("wechat") ? "wechat" : href.includes("whatsapp") ? "whatsapp" : null;
+    if (!kind) return;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      open(kind);
+    });
+  });
+
+  closeButton?.addEventListener("click", close);
+  backdrop?.addEventListener("click", close);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hasAttribute("hidden")) close();
+  });
+}
+
 let heroBody = content.body
+  .replace('<div class="main-photo" id="heroMain">', '<div class="main-photo" id="heroMain" data-rf>')
+  .replace(`<img id="heroImg" src="${heroPhotos[0].src}"`, `<img id="heroImg" data-rf-img fetchpriority="high" src="${heroCover}"`)
+  .replace('<div class="thumbs-track" id="thumbsTrack"></div>', `<div class="thumbs-track" id="thumbsTrack">${heroThumbnails}</div>`)
   .replace(/<section id="apartment"[\s\S]*?<\/section>/, apartmentMarkup)
   .replace(/<section class="section"><div class="wrap intro">[\s\S]*?<\/section>/, welcomeMarkup)
   .replace(/<div class="hero-mantra"[^>]*>.*?<\/div>/, '<div class="hero-mantra reveal-fade"><span class="dot"></span> Chengdu, China</div>')
@@ -25,6 +89,7 @@ heroBody = heroBody.replace(
   '<form id="bookingForm"><div class="fields">',
   '<form id="bookingForm"><div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div class="fields">'
 );
+heroBody += contactQrModal;
 
 export default function Page() {
   const root = useRef(null);
@@ -40,6 +105,10 @@ export default function Page() {
               "window.__kvnestDict = D; window.__kvnestBlocks = BLOCKS; var HERO_EN = null;",
             )
           : originalSrc;
+        if (src.includes("function showHero(")) {
+          const slides = heroPhotos.map(({ src, ...photo }, index) => ({ ...photo, src, displaySrc: index === 0 ? heroCover : src }));
+          src = `const photos = ${JSON.stringify(slides)};\n${src}`;
+        }
         if (src.includes("function refreshPrices()")) {
           src = src
             .replace(
@@ -97,6 +166,7 @@ export default function Page() {
       const localeCopy = document.createElement("script");
       localeCopy.textContent = `(() => {
         const patches = ${JSON.stringify(curatedTranslations)};
+        const stayLine = ${JSON.stringify(stayLineTranslations)};
         const dict = window.__kvnestDict;
         const blocks = window.__kvnestBlocks;
         if (!dict || !blocks) return;
@@ -107,6 +177,27 @@ export default function Page() {
             Object.assign(blocks[selector] || {}, copy),
           ])));
         }
+        const formatStayLine = (text, lang) => {
+          const templates = stayLine[lang];
+          if (!templates) return null;
+          const match = /^(\\d+) nights? · accommodation$/.exec(text);
+          if (!match) return null;
+          const count = Number(match[1]);
+          return (count === 1 ? templates.one : templates.other).replace('{n}', String(count));
+        };
+        const applyStayLine = lang => {
+          if (lang === 'en') return;
+          const el = document.getElementById('stayLine');
+          if (!el) return;
+          const node = el.firstChild;
+          if (!node || node.nodeType !== Node.TEXT_NODE) return;
+          if (node.__i18nOrig === undefined) node.__i18nOrig = node.nodeValue;
+          const key = node.__i18nOrig.replace(/\\s+/g, ' ').trim();
+          const translated = formatStayLine(key, lang);
+          if (!translated) return;
+          node.__i18nLang = lang;
+          if (node.nodeValue !== translated) node.nodeValue = translated;
+        };
         const translateAttributes = (root, lang) => {
           const copy = dict[lang] || {};
           const selector = '[alt], [title], [aria-label], [placeholder]';
@@ -137,6 +228,7 @@ export default function Page() {
         const applyAllAttributes = () => translateAttributes(document.getElementById('kv-nest') || document.body, document.documentElement.lang || 'en');
         if (window.__applyLang) window.__applyLang();
         applyAllAttributes();
+        applyStayLine(document.documentElement.lang || 'en');
         const observer = new MutationObserver(records => {
           const lang = document.documentElement.lang || 'en';
           const dict = window.__kvnestDict && window.__kvnestDict[lang];
@@ -147,6 +239,10 @@ export default function Page() {
               const key = original.replace(/\\s+/g, ' ').trim();
               if (lang === 'en') node.nodeValue = original;
               else if (dict && dict[key]) node.nodeValue = original.replace(key, dict[key]);
+              else {
+                const rendered = formatStayLine(key, lang);
+                if (rendered) node.nodeValue = rendered;
+              }
               return;
             }
             for (const child of node.childNodes || []) visit(child);
@@ -161,10 +257,13 @@ export default function Page() {
         });
         observer.observe(document.body, { childList: true, subtree: true, characterData: true });
         const reapply = window.__applyLang;
-        window.__applyLang = function() { reapply(); applyAllAttributes(); applyDateLanguage(document.documentElement.lang); };
+        window.__applyLang = function() { reapply(); applyAllAttributes(); applyDateLanguage(document.documentElement.lang); applyStayLine(document.documentElement.lang || 'en'); };
       })();`;
       document.body.appendChild(localeCopy);
       initializeApartmentTabs();
+      initializeContactQr();
+      initializeWelcome(root.current);
+      initializeSmoothScroll();
     }
     return initializeEntrance(root.current);
   }, []);

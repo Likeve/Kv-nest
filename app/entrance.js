@@ -9,12 +9,7 @@ const groups = [
   [".hero-copy > p", "text", 230],
   [".hero-badge", "detail", 310, 55],
   [".hero-cta > a", "button", 410, 70],
-  [".main-photo", "surface", 170],
-  [".main-photo > img", "photo", 170],
-  [".hero-nav, .photo-label, .expand", "detail", 440, 35],
-  [".thumb", "thumbnail", 340, 65],
-  [".welcome-photo, .host-portrait", "image", 80],
-  [".nearby-btn", "button", 200],
+  [".welcome-media", "image", 80],
   [".welcome-eyebrow, .apartment-eyebrow, main .eyebrow, .sec03-eyebrow, .sec04-eyebrow, .sec05-eyebrow, .compare-eyebrow", "eyebrow"],
   ["main h2", "heading", 70],
   // Long descriptions enter as one block, including all of their paragraphs.
@@ -32,22 +27,78 @@ const groups = [
   [".faq-list > details", "question", 50, 100],
   [".host-social-label", "eyebrow", 180],
   [".host-social-links > a", "button", 230, 55],
-  ["footer .logo, .footer-mantra, .footer-row .tiny, footer .rule", "text", 40, 50],
+  [".footer-mantra, .footer-row .tiny, footer .rule", "text", 40, 50],
   ["footer nav > a", "detail", 80, 40],
   [".dm-fab", "button", 650],
 ];
 
 const overlays = 'dialog, [role="dialog"], .drawer, .mobile-nav, .lang-menu, .dm-pop';
 
+function delayHeroStage() {
+  return new Promise((resolve) => setTimeout(resolve, 150));
+}
+
 export function initializeEntrance(root) {
   if (!root) return () => {};
 
+  const gallery = root.querySelector(".hero-gallery");
+  const cover = gallery?.querySelector("#heroImg");
+  const thumbRail = gallery?.querySelector(".thumbs");
+  const thumbs = [...(thumbRail?.querySelectorAll(".thumb") || [])];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reducedMotion.matches || !("IntersectionObserver" in window)) return () => {};
+  let stopped = false;
+
+  function showGallery() {
+    cover?.setAttribute("data-in", "");
+    gallery?.setAttribute("data-thumbs-in", "");
+    gallery?.setAttribute("data-controls-in", "");
+    if (thumbRail) thumbRail.inert = false;
+  }
+
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    showGallery();
+    return () => {};
+  }
+
+  async function revealGallery() {
+    const thumbnailsReady = Promise.allSettled(thumbs.map((thumb) => thumb.querySelector("img").decode()));
+    // A failed image should not block the rest of the gallery.
+    await cover.decode().catch(() => {});
+    if (stopped) return;
+    cover.setAttribute("data-in", "");
+    await Promise.all([delayHeroStage(), thumbnailsReady]);
+    if (stopped) return;
+
+    thumbRail.inert = true;
+    gallery.setAttribute("data-thumbs-in", "");
+    await delayHeroStage();
+    if (!stopped) showGallery();
+  }
+
+  const revealImages = new Map();
+  const revealThreshold = 0.15;
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting || intersectionRatio < revealThreshold) continue;
+      revealObserver.unobserve(target);
+      const image = revealImages.get(target);
+      if (!image) continue;
+      if (image === cover && thumbRail) revealGallery();
+      else image.setAttribute("data-in", "");
+    }
+  }, { threshold: revealThreshold });
+
+  for (const frame of root.querySelectorAll(".main-photo, .host-portrait")) {
+    const image = frame.querySelector(":scope > img");
+    if (!image) continue;
+    frame.setAttribute("data-rf", "");
+    image.setAttribute("data-rf-img", "");
+    revealImages.set(frame, image);
+    revealObserver.observe(frame);
+  }
 
   const elements = new Set();
   let refreshFrame = 0;
-  let stopped = false;
 
   function finish(element) {
     element.dataset.entranceState = "done";
@@ -143,6 +194,9 @@ export function initializeEntrance(root) {
   function stopMotion(event) {
     if (!event.matches) return;
     stopped = true;
+    revealObserver.disconnect();
+    showGallery();
+    for (const image of revealImages.values()) image.setAttribute("data-in", "");
     observer.disconnect();
     mutations.disconnect();
     cancelAnimationFrame(refreshFrame);
@@ -159,6 +213,10 @@ export function initializeEntrance(root) {
 
   return () => {
     stopped = true;
+    gallery?.removeAttribute("data-thumbs-in");
+    gallery?.removeAttribute("data-controls-in");
+    if (thumbRail) thumbRail.inert = false;
+    revealObserver.disconnect();
     observer.disconnect();
     mutations.disconnect();
     cancelAnimationFrame(refreshFrame);
@@ -166,6 +224,13 @@ export function initializeEntrance(root) {
     root.removeEventListener("focusin", onFocus);
     reducedMotion.removeEventListener("change", stopMotion);
     root.removeAttribute("data-entrance-ready");
+    for (const [frame, image] of revealImages) {
+      if (frame.id !== "heroMain") {
+        frame.removeAttribute("data-rf");
+        image.removeAttribute("data-rf-img");
+      }
+      image.removeAttribute("data-in");
+    }
     elements.forEach((element) => {
       delete element.dataset.entrance;
       delete element.dataset.entranceState;
