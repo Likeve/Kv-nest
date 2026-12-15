@@ -89,7 +89,7 @@ export async function POST(req) {
     const amountTotal = lineItems.reduce((sum, item) => sum + item.quantity * item.price_data.unit_amount, 0);
     orderMetadata.amount_total = String(amountTotal);
 
-    const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "https://kvnest.vercel.app/";
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
