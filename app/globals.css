@@ -381,3 +381,57 @@
 #kv-nest .nav{justify-content:flex-start}
 #kv-nest .navlinks{margin-left:auto}
 #kv-nest .mobile{margin-left:auto}
+
+/* Booking drawer & checkout modal: sync typography and inputs with site style */
+.book-panel.drawer{background:#fff;border-left:1px solid #e6e2d8;padding:0 28px 0}
+.book-panel.drawer .drawer-head{background:#fff;padding:26px 0 18px;margin-bottom:20px;border-bottom:1px solid #e6e2d8}
+.book-panel.drawer .drawer-head h3{font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:28px;line-height:36px;letter-spacing:0;color:#5a2924}
+.book-panel.drawer .drawer-close{width:38px;height:38px;border:1px solid #d7cbc0;background:#f6f5f1;color:#5a2924;font-size:20px}
+.book-panel.drawer .drawer-close:hover{background:#efece5}
+.book-panel.drawer .field-label{display:block;font-family:'DM Mono',ui-monospace,SFMono-Regular,monospace;font-size:12px;font-weight:500;line-height:20px;letter-spacing:0;color:#5a2924;margin-bottom:8px}
+.book-panel.drawer .field input,.book-panel.drawer .field select,.book-panel.drawer .field textarea{width:100%;height:48px;padding:0 16px;border:1px solid #d7cbc0;border-radius:16px;background:#fff;color:#32261a;font-family:Manrope,sans-serif;font-size:14px;line-height:22px;letter-spacing:0;transition:border-color .15s}
+.book-panel.drawer .field textarea{height:auto;padding:12px 16px}
+.book-panel.drawer .field input::placeholder,.book-panel.drawer .field textarea::placeholder{color:#8c8875}
+.book-panel.drawer .field input:hover,.book-panel.drawer .field select:hover{border-color:#825d33}
+.book-panel.drawer .datepicker-trigger{height:48px;padding:0 16px;border:1px solid #d7cbc0;border-radius:16px;background:#fff;color:#32261a;font-family:Manrope,sans-serif;font-size:14px;line-height:22px;letter-spacing:0;transition:border-color .15s}
+.book-panel.drawer .datepicker-trigger:hover{border-color:#825d33}
+.book-panel.drawer .datepicker-trigger .ico{color:#5a2924}
+.book-panel.drawer .datepicker-pop{border:1px solid #e6e2d8;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.14);padding:18px}
+.book-panel.drawer .datepicker-month{font-family:Manrope,sans-serif;font-weight:700;font-size:14px;color:#32261a}
+.book-panel.drawer .datepicker-nav{border:1px solid #d7cbc0;background:#fff;color:#5a2924}
+.book-panel.drawer .datepicker-nav:hover{background:#f6f5f1}
+.book-panel.drawer .datepicker-weekdays span{font-family:Manrope,sans-serif;font-size:11px;color:#8c8875}
+.book-panel.drawer .datepicker-day{border-radius:10px;font-family:Manrope,sans-serif;font-size:13px;color:#32261a}
+.book-panel.drawer .datepicker-day:hover{background:#efece5}
+.book-panel.drawer .datepicker-day.selected{background:#825d33;color:#fff}
+.book-panel.drawer .datepicker-note{font-family:Manrope,sans-serif;font-size:11px;line-height:18px;color:#8c8875;border-top-color:#e6e2d8}
+.book-panel.drawer .guest-btn{width:38px;height:38px;border:1px solid #d7cbc0;background:#fff;color:#32261a}
+.book-panel.drawer .guest-btn:hover:not(:disabled){background:#f6f5f1}
+.book-panel.drawer .guest-count{font-family:Manrope,sans-serif;font-weight:700;color:#32261a}
+.book-panel.drawer .guest-limit{font-family:Manrope,sans-serif;font-size:12px;color:#8c8875}
+.book-panel.drawer .addons h3{font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:20px;line-height:28px;letter-spacing:0;color:#5a2924;margin-bottom:6px}
+.book-panel.drawer .addon{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.28px;color:#615842}
+.book-panel.drawer .addon select{border:1px solid #d7cbc0;border-radius:10px;padding:6px 10px;background:#fff;color:#32261a;font-family:Manrope,sans-serif;font-size:13px}
+.book-panel.drawer .clean-note{font-family:Manrope,sans-serif;color:#67745c}
+.book-panel.drawer .error{font-family:Manrope,sans-serif;font-size:13px;color:#963b29}
+.book-panel.drawer .summary{background:#fff;border-top:1px solid #e6e2d8;padding:18px 28px 16px}
+.book-panel.drawer .summary .line{font-family:Manrope,sans-serif;font-size:14px;line-height:24px;color:#615842}
+.book-panel.drawer .summary .total{font-family:Manrope,sans-serif;font-size:16px;font-weight:700;color:#000}
+.book-panel.drawer .summary .total strong{font-family:Manrope,sans-serif;font-weight:700;font-size:32px;line-height:40px;letter-spacing:0;color:#000}
+.book-panel.drawer .btn{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;gap:8px;height:48px;padding:0 24px;border:0;border-radius:16px}
+.book-panel.drawer .btn.wide{background:#825d33;color:#fff}
+.book-panel.drawer .btn.wide:hover{background:#6f4e2a;transform:none}
+.book-panel.drawer .summary .tiny{font-family:Manrope,sans-serif;font-size:12px;color:#8c8875}
+.book-panel.drawer .booking-contact-fields .field-error{font-family:Manrope,sans-serif}
+@media(max-width:760px){.book-panel.drawer{padding:0 20px 0}.book-panel.drawer .summary{padding:16px 20px 14px;margin:0 -20px 0}.book-panel.drawer .drawer-head h3{font-size:24px;line-height:32px}}
+.terms-modal-dialog{background:#f6f5f1;border:1px solid #e6e2d8;border-radius:24px;padding:36px 32px;gap:16px}
+.terms-modal-close{border:1px solid #d7cbc0;background:#fff;color:#5a2924}
+.terms-modal-dialog .eyebrow{font-family:'DM Mono',ui-monospace,SFMono-Regular,monospace;font-size:14px;line-height:22px;letter-spacing:0;color:#5a2924;text-transform:none;margin-bottom:0}
+.terms-modal-dialog h2{font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:32px;line-height:40px;letter-spacing:0;color:#5a2924}
+.terms-body{font-family:Manrope,sans-serif;font-size:14px;line-height:24px;letter-spacing:.28px;color:#615842}
+.terms-body p{font-family:Manrope,sans-serif;color:#615842;margin:0}
+.terms-check{font-family:Manrope,sans-serif;font-size:14px;line-height:24px;letter-spacing:.28px;color:#615842}
+.terms-check input{accent-color:#825d33}
+.terms-modal-dialog .btn{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;gap:8px;height:48px;padding:0 24px;border:0;border-radius:16px;background:#825d33;color:#fff}
+.terms-modal-dialog .btn:hover{background:#6f4e2a;transform:none}
+@media(max-width:600px){.terms-modal-dialog{padding:30px 22px}.terms-modal-dialog h2{font-size:26px;line-height:34px}}
