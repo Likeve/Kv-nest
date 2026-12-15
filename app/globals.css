@@ -409,7 +409,7 @@
 .book-panel.drawer .guest-btn:hover:not(:disabled){background:#f6f5f1}
 .book-panel.drawer .guest-count{font-family:Manrope,sans-serif;font-weight:700;color:#32261a}
 .book-panel.drawer .guest-limit{font-family:Manrope,sans-serif;font-size:12px;color:#8c8875}
-.book-panel.drawer .addons h3{font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:20px;line-height:28px;letter-spacing:0;color:#5a2924;margin-bottom:6px}
+.book-panel.drawer .addons h3{font-family:'DM Mono',ui-monospace,SFMono-Regular,monospace;font-weight:500;font-size:12px;line-height:20px;letter-spacing:0;color:#5a2924;margin-bottom:8px}
 .book-panel.drawer .addon{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.28px;color:#615842}
 .book-panel.drawer .addon select{border:1px solid #d7cbc0;border-radius:10px;padding:6px 10px;background:#fff;color:#32261a;font-family:Manrope,sans-serif;font-size:13px}
 .book-panel.drawer .clean-note{font-family:Manrope,sans-serif;color:#67745c}
