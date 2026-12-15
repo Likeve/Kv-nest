@@ -32,7 +32,7 @@ function stayDate(value, locale, timeZone) {
   return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone }).format(new Date(`${value}T12:00:00Z`));
 }
 
-export default function OrderConfirmation({ sessionId }) {
+export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
   const [locale, setLocale] = useState("en");
   const [order, setOrder] = useState(null);
   const [error, setError] = useState(false);
@@ -55,14 +55,15 @@ export default function OrderConfirmation({ sessionId }) {
 
   useEffect(() => { setLocale(document.documentElement.lang || "en"); }, []);
   useEffect(() => {
-    if (!sessionId) { setError(true); return; }
+    if (!sessionId && !orderNumber) { setError(true); return; }
     let active = true;
-    fetch(`/api/order-confirmation?session_id=${encodeURIComponent(sessionId)}`, { cache: "no-store" })
+    const query = sessionId ? `session_id=${encodeURIComponent(sessionId)}` : `order=${encodeURIComponent(orderNumber)}`;
+    fetch(`/api/order-confirmation?${query}`, { cache: "no-store" })
       .then(async (response) => { const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error); return data.order; })
       .then((value) => { if (active) setOrder(value); })
       .catch(() => { if (active) setError(true); });
     return () => { active = false; };
-  }, [sessionId]);
+  }, [sessionId, orderNumber]);
   useEffect(() => {
     document.body.style.overflow = welcomeOpen || contactOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -90,12 +91,12 @@ export default function OrderConfirmation({ sessionId }) {
         <dl className="order-detail-grid">
           <div><dt>{t.order}</dt><dd>{order.orderNumber}</dd></div><div><dt>{t.reservation}</dt><dd>{order.bookingStatus === "needs_confirmation" ? t.awaiting : order.bookingStatus}</dd></div>
           <div><dt>{t.guests}</dt><dd>{order.guests ?? "—"}</dd></div><div><dt>{t.nights}</dt><dd>{order.nights ?? "—"}</dd></div>
-          <div><dt>{t.payment}</dt><dd>{order.stripeMode === "live" ? "Live" : "Test"} · {order.paymentStatus === "paid" ? t.paid : t.processing}</dd></div><div><dt>{t.total}</dt><dd>{money(order.total, order.currency, locale)}</dd></div>
+          <div><dt>{t.payment}</dt><dd>{order.paymentStatus === "paid" ? t.paid : t.processing}</dd></div><div><dt>{t.total}</dt><dd>{money(order.total, order.currency, locale)}</dd></div>
         </dl>
         <p className="order-detail-note">KV will confirm availability and share check-in details before your stay.</p>
       </section> : null}
 
-      {welcomeOpen && order && order.paymentStatus === "paid" ? <div className="welcome-overlay"><div className="welcome-confetti" aria-hidden="true">{confetti.map((p, i) => <i key={i} style={{ "--burst-x": p.x, "--burst-y": p.y, "--delay": p.delay, "--duration": p.duration, "--color": p.color, "--rotate": p.rotate }} />)}</div><section className="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      {welcomeOpen && sessionId && order && order.paymentStatus === "paid" ? <div className="welcome-overlay"><div className="welcome-confetti" aria-hidden="true">{confetti.map((p, i) => <i key={i} style={{ "--burst-x": p.x, "--burst-y": p.y, "--delay": p.delay, "--duration": p.duration, "--color": p.color, "--rotate": p.rotate }} />)}</div><section className="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
         <button className="welcome-close" onClick={() => setWelcomeOpen(false)} aria-label={t.close}>×</button><div className="welcome-spark" aria-hidden="true">✳</div><p className="welcome-kicker">KV’S NEST · CHENGDU</p><h2 id="welcome-title">{welcomeTitle}</h2><p className="welcome-subtitle">{t.subtitle}</p>
         <div className="welcome-actions"><button className="welcome-secondary" onClick={() => setWelcomeOpen(false)}>{t.detail}</button><button className="welcome-primary" onClick={() => setContactOpen(true)}>{t.contact}<span aria-hidden="true">↗</span></button></div>
       </section></div> : null}

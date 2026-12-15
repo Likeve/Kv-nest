@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { findOrderByCheckoutSession, hasSupabaseOrders } from "../../lib/supabase-orders";
+import { findOrderByCheckoutSession, findOrderByNumber, hasSupabaseOrders } from "../../lib/supabase-orders";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,9 +11,39 @@ function noStore(body, status = 200) {
 }
 
 export async function GET(request) {
-  if (!process.env.STRIPE_SECRET_KEY) return noStore({ error: "Payment lookup is not configured." }, 503);
+  const params = new URL(request.url).searchParams;
+  const sessionId = params.get("session_id") || "";
+  const orderNumber = (params.get("order") || "").trim().toUpperCase();
 
-  const sessionId = new URL(request.url).searchParams.get("session_id") || "";
+  if (!sessionId && orderNumber) {
+    if (!/^KV-[0-9A-F]{20}$/.test(orderNumber)) return noStore({ error: "Invalid order number." }, 400);
+    if (!hasSupabaseOrders()) return noStore({ error: "Order lookup is not configured." }, 503);
+    try {
+      const order = await findOrderByNumber(orderNumber);
+      if (!order) return noStore({ error: "Order not found." }, 404);
+      return noStore({
+        order: {
+          orderNumber: order.order_number,
+          primaryGuestName: order.primary_guest_name || "",
+          checkin: order.checkin_date,
+          checkout: order.checkout_date,
+          guests: order.guest_count,
+          nights: order.nights,
+          currency: order.currency,
+          total: order.amount_total,
+          paymentStatus: order.payment_status,
+          bookingStatus: order.booking_status,
+          customerTimeZone: order.customer_timezone || "UTC",
+          createdAt: order.created_at,
+        },
+      });
+    } catch (error) {
+      console.error("Order lookup failed:", error?.status || "unknown status");
+      return noStore({ error: "Could not load this order." }, 500);
+    }
+  }
+
+  if (!process.env.STRIPE_SECRET_KEY) return noStore({ error: "Payment lookup is not configured." }, 503);
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return noStore({ error: "Invalid checkout session." }, 400);
 
   try {
@@ -28,6 +58,8 @@ export async function GET(request) {
       } catch (error) {
         console.error("Order confirmation database lookup failed:", {
           status: error?.status || null,
+          code: error?.causeCode || error?.code || null,
+          supabaseHost: error?.supabaseHost || null,
           message: error instanceof Error ? error.message : String(error),
         });
       }

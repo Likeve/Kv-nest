@@ -132,6 +132,8 @@ export async function POST(req) {
         console.error("Checkout order persistence failed:", {
           stage: "supabase_order_upsert",
           status: error?.status || null,
+          code: error?.causeCode || error?.code || null,
+          supabaseHost: error?.supabaseHost || null,
           message: error instanceof Error ? error.message : String(error),
         });
       }

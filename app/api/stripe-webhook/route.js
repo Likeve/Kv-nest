@@ -78,6 +78,8 @@ export async function POST(request) {
       eventType: event.type,
       eventId: event.id,
       status: error?.status || null,
+      code: error?.causeCode || error?.code || null,
+      supabaseHost: error?.supabaseHost || null,
       message: error instanceof Error ? error.message : String(error),
     });
     return Response.json({ error: "Could not sync the order." }, { status: 500 });

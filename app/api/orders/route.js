@@ -1,4 +1,4 @@
-import { findOrder, hasSupabaseOrders, maskEmail } from "../../lib/supabase-orders";
+import { findOrders, hasSupabaseOrders, maskEmail } from "../../lib/supabase-orders";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,13 +33,12 @@ export async function POST(request) {
   }
 
   try {
-    const order = await findOrder(orderNumber || null, email, primaryGuestName || null);
-    if (!order) return noStore({ code: "ORDER_NOT_FOUND" }, 404);
+    const orders = await findOrders(orderNumber || null, email, primaryGuestName || null);
+    if (!orders.length) return noStore({ code: "ORDER_NOT_FOUND" }, 404);
 
     return noStore({
-      order: {
+      orders: orders.map((order) => ({
         orderNumber: order.order_number,
-        stripeMode: order.stripe_mode,
         customerTimeZone: order.customer_timezone,
         payerEmail: maskEmail(order.payer_email),
         checkin: order.checkin_date,
@@ -51,7 +50,7 @@ export async function POST(request) {
         paymentStatus: order.payment_status,
         bookingStatus: order.booking_status,
         createdAt: order.created_at,
-      },
+      })),
     });
   } catch (error) {
     console.error("Order lookup failed:", error?.status || "unknown status");

@@ -28,16 +28,23 @@ function getSupabaseConfig() {
 
 async function supabaseRequest(path, init = {}) {
   const { url, key } = getSupabaseConfig();
-  const response = await fetch(`${url}/rest/v1/${path}`, {
-    ...init,
-    cache: "no-store",
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      ...(init.body ? { "Content-Type": "application/json" } : {}),
-      ...init.headers,
-    },
-  });
+  let response;
+  try {
+    response = await fetch(`${url}/rest/v1/${path}`, {
+      ...init,
+      cache: "no-store",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        ...(init.body ? { "Content-Type": "application/json" } : {}),
+        ...init.headers,
+      },
+    });
+  } catch (error) {
+    error.supabaseHost = new URL(url).host;
+    error.causeCode = error?.cause?.code || error?.code || null;
+    throw error;
+  }
   if (!response.ok) {
     const error = new Error(`Supabase order request failed (${response.status}).`);
     error.status = response.status;
@@ -59,7 +66,7 @@ function normalizeGuestName(value) {
   return String(value || "").trim().replace(/\s+/gu, " ").toLowerCase();
 }
 
-export async function findOrder(orderNumber, email, primaryGuestName) {
+export async function findOrders(orderNumber, email, primaryGuestName) {
   const query = new URLSearchParams({
     select: ORDER_SELECT,
     payer_email: "eq." + email,
@@ -71,7 +78,18 @@ export async function findOrder(orderNumber, email, primaryGuestName) {
   const response = await supabaseRequest(`orders?${query}`);
   const rows = await response.json();
   const expectedName = normalizeGuestName(primaryGuestName);
-  return rows.find((row) => !expectedName || normalizeGuestName(row.primary_guest_name) === expectedName) || null;
+  return rows.filter((row) => !expectedName || normalizeGuestName(row.primary_guest_name) === expectedName);
+}
+
+export async function findOrderByNumber(orderNumber) {
+  const query = new URLSearchParams({
+    select: ORDER_SELECT,
+    order_number: "eq." + orderNumber,
+    limit: "1",
+  });
+  const response = await supabaseRequest(`orders?${query}`);
+  const rows = await response.json();
+  return rows[0] || null;
 }
 
 export async function findOrderByCheckoutSession(sessionId) {

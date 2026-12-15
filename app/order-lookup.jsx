@@ -28,6 +28,8 @@ const COPY = {
     total: "Total paid",
     email: "Payment email",
     placedAt: "Order placed",
+    ordersCount: "{count} of your bookings",
+    details: "Details",
     statuses: { unpaid: "Awaiting payment", processing: "Processing", paid: "Paid", failed: "Payment failed", expired: "Expired", refunded: "Refunded", partially_refunded: "Partially refunded", awaiting_payment: "Awaiting payment", needs_confirmation: "Awaiting host confirmation", confirmed: "Confirmed", cancelled: "Cancelled", completed: "Completed" },
   },
   "zh-CN": {
@@ -55,6 +57,8 @@ const COPY = {
     total: "实付金额",
     email: "付款邮箱",
     placedAt: "下单时间",
+    ordersCount: "{count} 个您的订单",
+    details: "详情",
     statuses: { unpaid: "待付款", processing: "处理中", paid: "已付款", failed: "付款失败", expired: "已过期", refunded: "已退款", partially_refunded: "部分退款", awaiting_payment: "待付款", needs_confirmation: "待房东确认", confirmed: "已确认", cancelled: "已取消", completed: "已完成" },
   },
   "zh-TW": {
@@ -82,6 +86,8 @@ const COPY = {
     total: "實付金額",
     email: "付款電子郵件",
     placedAt: "下單時間",
+    ordersCount: "{count} 個您的訂單",
+    details: "詳情",
     statuses: { unpaid: "待付款", processing: "處理中", paid: "已付款", failed: "付款失敗", expired: "已逾期", refunded: "已退款", partially_refunded: "部分退款", awaiting_payment: "待付款", needs_confirmation: "待房東確認", confirmed: "已確認", cancelled: "已取消", completed: "已完成" },
   },
   ja: {
@@ -109,6 +115,8 @@ const COPY = {
     total: "お支払い金額",
     email: "お支払い時のメール",
     placedAt: "注文日時",
+    ordersCount: "あなたの予約 {count} 件",
+    details: "詳細",
     statuses: { unpaid: "お支払い待ち", processing: "処理中", paid: "支払い済み", failed: "支払い失敗", expired: "期限切れ", refunded: "返金済み", partially_refunded: "一部返金済み", awaiting_payment: "お支払い待ち", needs_confirmation: "ホストの確認待ち", confirmed: "予約確定", cancelled: "キャンセル済み", completed: "完了" },
   },
   ko: {
@@ -136,6 +144,8 @@ const COPY = {
     total: "결제 금액",
     email: "결제 이메일",
     placedAt: "주문 시각",
+    ordersCount: "내 예약 {count}건",
+    details: "상세",
     statuses: { unpaid: "결제 대기", processing: "처리 중", paid: "결제 완료", failed: "결제 실패", expired: "만료됨", refunded: "환불 완료", partially_refunded: "일부 환불", awaiting_payment: "결제 대기", needs_confirmation: "호스트 확인 대기", confirmed: "예약 확정", cancelled: "취소됨", completed: "완료" },
   },
   th: {
@@ -163,6 +173,8 @@ const COPY = {
     total: "ยอดชำระแล้ว",
     email: "อีเมลที่ใช้ชำระเงิน",
     placedAt: "เวลาสั่งจอง",
+    ordersCount: "การจองของคุณ {count} รายการ",
+    details: "รายละเอียด",
     statuses: { unpaid: "รอชำระเงิน", processing: "กำลังดำเนินการ", paid: "ชำระแล้ว", failed: "ชำระเงินไม่สำเร็จ", expired: "หมดอายุ", refunded: "คืนเงินแล้ว", partially_refunded: "คืนเงินบางส่วน", awaiting_payment: "รอชำระเงิน", needs_confirmation: "รอที่พักยืนยัน", confirmed: "ยืนยันแล้ว", cancelled: "ยกเลิกแล้ว", completed: "เสร็จสิ้น" },
   },
   ms: {
@@ -190,6 +202,8 @@ const COPY = {
     total: "Jumlah dibayar",
     email: "E-mel pembayaran",
     placedAt: "Masa tempahan",
+    ordersCount: "{count} tempahan anda",
+    details: "Butiran",
     statuses: { unpaid: "Menunggu bayaran", processing: "Sedang diproses", paid: "Dibayar", failed: "Bayaran gagal", expired: "Tamat tempoh", refunded: "Dikembalikan", partially_refunded: "Dikembalikan sebahagian", awaiting_payment: "Menunggu bayaran", needs_confirmation: "Menunggu pengesahan hos", confirmed: "Disahkan", cancelled: "Dibatalkan", completed: "Selesai" },
   },
   vi: {
@@ -217,6 +231,8 @@ const COPY = {
     total: "Tổng đã thanh toán",
     email: "Email thanh toán",
     placedAt: "Thời gian đặt",
+    ordersCount: "{count} đơn đặt phòng của bạn",
+    details: "Chi tiết",
     statuses: { unpaid: "Chờ thanh toán", processing: "Đang xử lý", paid: "Đã thanh toán", failed: "Thanh toán thất bại", expired: "Đã hết hạn", refunded: "Đã hoàn tiền", partially_refunded: "Đã hoàn tiền một phần", awaiting_payment: "Chờ thanh toán", needs_confirmation: "Chờ chủ nhà xác nhận", confirmed: "Đã xác nhận", cancelled: "Đã hủy", completed: "Hoàn tất" },
   },
   es: {
@@ -244,6 +260,8 @@ const COPY = {
     total: "Total pagado",
     email: "Correo del pago",
     placedAt: "Fecha del pedido",
+    ordersCount: "{count} de tus reservas",
+    details: "Detalles",
     statuses: { unpaid: "Pendiente de pago", processing: "En proceso", paid: "Pagado", failed: "Pago fallido", expired: "Caducado", refunded: "Reembolsado", partially_refunded: "Reembolso parcial", awaiting_payment: "Pendiente de pago", needs_confirmation: "Pendiente de confirmación del anfitrión", confirmed: "Confirmada", cancelled: "Cancelada", completed: "Completada" },
   },
   fr: {
@@ -271,6 +289,8 @@ const COPY = {
     total: "Total payé",
     email: "E-mail du paiement",
     placedAt: "Date de commande",
+    ordersCount: "{count} de vos réservations",
+    details: "Détails",
     statuses: { unpaid: "En attente de paiement", processing: "En cours de traitement", paid: "Payé", failed: "Échec du paiement", expired: "Expiré", refunded: "Remboursé", partially_refunded: "Partiellement remboursé", awaiting_payment: "En attente de paiement", needs_confirmation: "En attente de confirmation de l’hôte", confirmed: "Confirmée", cancelled: "Annulée", completed: "Terminée" },
   },
 };
@@ -289,21 +309,16 @@ function formatDate(value, language) {
   return new Intl.DateTimeFormat(language || "en", { year: "numeric", month: "long", day: "numeric" }).format(date);
 }
 
-function formatDateTime(value, language, timeZone) {
+function formatDateTime(value) {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  try {
-    return new Intl.DateTimeFormat(language || "en", {
-      year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit",
-      timeZone: timeZone || undefined, timeZoneName: "short",
-    }).format(date);
-  } catch {
-    return new Intl.DateTimeFormat(language || "en", {
-      year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit",
-      timeZoneName: "short",
-    }).format(date);
-  }
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type) => parts.find((part) => part.type === type)?.value || "";
+  return `${get("year")}/${get("month")}/${get("day")} ${get("hour")}:${get("minute")}:${get("second")} GMT+8`;
 }
 
 function formatMoney(amount, currency, language) {
@@ -325,7 +340,7 @@ export function OrderLookup() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [order, setOrder] = useState(null);
+  const [orders, setOrders] = useState([]);
   const copy = localizedCopy(language);
 
   useEffect(() => {
@@ -343,7 +358,7 @@ export function OrderLookup() {
       event.preventDefault();
       event.stopImmediatePropagation();
       setError("");
-      setOrder(null);
+      setOrders([]);
       if (!dialogRef.current?.open) dialogRef.current?.showModal();
     }
 
@@ -369,7 +384,7 @@ export function OrderLookup() {
     }
     setLoading(true);
     setError("");
-    setOrder(null);
+    setOrders([]);
 
     try {
       const response = await fetch("/api/orders", {
@@ -381,7 +396,7 @@ export function OrderLookup() {
       if (response.status === 503 && payload.code === "ORDER_LOOKUP_NOT_CONFIGURED") setError(copy.notConfigured);
       else if (response.status === 404) setError(copy.notFound);
       else if (!response.ok) setError(copy.failed);
-      else setOrder(payload.order);
+      else setOrders(payload.orders || []);
     } catch {
       setError(copy.failed);
     } finally {
@@ -419,7 +434,7 @@ export function OrderLookup() {
             placeholder={copy.emailPlaceholder}
             required
             value={email}
-            onChange={(event) => { setEmail(event.target.value); setOrder(null); setError(""); }}
+            onChange={(event) => { setEmail(event.target.value); setOrders([]); setError(""); }}
           />
           <label className="order-lookup-label" htmlFor="order-lookup-guest-name">{copy.guestName}</label>
           <input
@@ -430,7 +445,7 @@ export function OrderLookup() {
             maxLength={100}
             placeholder={copy.guestNamePlaceholder}
             value={primaryGuestName}
-            onChange={(event) => { setPrimaryGuestName(event.target.value); setOrder(null); setError(""); }}
+            onChange={(event) => { setPrimaryGuestName(event.target.value); setOrders([]); setError(""); }}
           />
           <label className="order-lookup-label" htmlFor="order-lookup-number">{copy.orderNumber}</label>
           <input
@@ -442,7 +457,7 @@ export function OrderLookup() {
             placeholder={copy.orderPlaceholder}
             pattern="KV-[0-9A-Fa-f]{20}"
             value={orderNumber}
-            onChange={(event) => { setOrderNumber(event.target.value.toUpperCase()); setOrder(null); setError(""); }}
+            onChange={(event) => { setOrderNumber(event.target.value.toUpperCase()); setOrders([]); setError(""); }}
           />
           <button className="order-lookup-submit" type="submit" disabled={loading}>
             {loading ? copy.searching : copy.submit}
@@ -450,21 +465,25 @@ export function OrderLookup() {
         </form>
 
         {error ? <p className="order-lookup-error" role="alert">{error}</p> : null}
-        {order ? (
+        {orders.length ? (
           <section className="order-lookup-result" aria-live="polite" aria-label={copy.title}>
-            <p className="order-lookup-reference">{order.orderNumber}</p>
-            <dl className="order-lookup-details">
-              <div><dt>{copy.payment}</dt><dd>{status(order.paymentStatus)}</dd></div>
-              <div><dt>Stripe mode</dt><dd>{order.stripeMode || "—"}</dd></div>
-              <div><dt>{copy.placedAt}</dt><dd>{formatDateTime(order.createdAt, language, order.customerTimeZone)}</dd></div>
-              <div><dt>{copy.reservation}</dt><dd>{status(order.bookingStatus)}</dd></div>
-              <div><dt>{copy.checkin}</dt><dd>{formatDate(order.checkin, language)}</dd></div>
-              <div><dt>{copy.checkout}</dt><dd>{formatDate(order.checkout, language)}</dd></div>
-              <div><dt>{copy.guests}</dt><dd>{order.guests ?? "—"}</dd></div>
-              <div><dt>{copy.nights}</dt><dd>{order.nights ?? "—"}</dd></div>
-              <div><dt>{copy.total}</dt><dd>{formatMoney(order.total, order.currency, language)}</dd></div>
-              <div><dt>{copy.email}</dt><dd>{order.payerEmail || "—"}</dd></div>
-            </dl>
+            <p className="order-lookup-count">{copy.ordersCount.replace("{count}", String(orders.length))}</p>
+            <ul className="order-lookup-list">
+              {orders.map((order) => (
+                <li className="order-lookup-item" key={order.orderNumber}>
+                  <div className="order-lookup-item-head">
+                    <span className="order-lookup-reference">{order.orderNumber}</span>
+                    <span className={`order-lookup-badge ${order.bookingStatus === "confirmed" || order.bookingStatus === "completed" ? "is-confirmed" : ""}`}>{status(order.bookingStatus)}</span>
+                  </div>
+                  <dl className="order-lookup-details">
+                    <div><dt>{copy.placedAt}</dt><dd>{formatDateTime(order.createdAt)}</dd></div>
+                    <div><dt>{copy.checkin}</dt><dd>{formatDate(order.checkin, language)}</dd></div>
+                    <div><dt>{copy.checkout}</dt><dd>{formatDate(order.checkout, language)}</dd></div>
+                  </dl>
+                  <a className="order-lookup-detail-link" href={`/order/success?order=${encodeURIComponent(order.orderNumber)}`}>{copy.details}</a>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
       </div>
