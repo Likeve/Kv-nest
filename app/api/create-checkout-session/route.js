@@ -120,14 +120,22 @@ export async function POST(req) {
           updated_at: new Date().toISOString(),
         });
       } catch (error) {
-        await stripe.checkout.sessions.expire(session.id).catch(() => {});
-        throw error;
+        console.error("Checkout order persistence failed:", {
+          stage: "supabase_order_upsert",
+          status: error?.status || null,
+          message: error instanceof Error ? error.message : String(error),
+        });
       }
     }
 
     return Response.json({ url: session.url, orderNumber });
   } catch (err) {
-    console.error("Stripe checkout session error:", err?.status || err?.type || "unknown error");
+    console.error("Stripe checkout session error:", {
+      type: err?.type || null,
+      code: err?.code || null,
+      status: err?.status || null,
+      message: err instanceof Error ? err.message : String(err),
+    });
     return Response.json({ error: "Could not start checkout. Please try again." }, { status: 500 });
   }
 }
