@@ -22,8 +22,8 @@ let heroBody = content.body
   .replace(/<div class="datepicker-grid" id="(dp|co)Grid"><\/div>/g, '<div class="datepicker-grid" id="$1Grid"></div><p class="datepicker-note">Minimum 3 nights. The nightly rate adjusts with your length of stay.</p>');
 
 heroBody = heroBody.replace(
-  '<div id="bookingError" class="error" aria-live="polite"></div>',
-  '<div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div id="bookingError" class="error" aria-live="polite"></div>'
+  '<form id="bookingForm"><div class="fields">',
+  '<form id="bookingForm"><div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div class="fields">'
 );
 
 export default function Page() {
