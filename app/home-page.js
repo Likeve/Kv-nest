@@ -210,23 +210,23 @@ heroBody = heroBody.replace(
   '<form id="bookingForm"><div class="fields">',
   '<form id="bookingForm"><div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div class="fields">'
 );
-const plansModalAt = heroBody.indexOf('<div class="plans-modal" id="plansModal"');
-if (plansModalAt !== -1) {
-  heroBody = heroBody.slice(0, plansModalAt) + heroBody.slice(plansModalAt).replace(
-    /<button class="plan-choose" type="button" data-plan>Choose<\/button>/g,
-    '<div class="plan-actions"><button class="plan-custom-dates" type="button" data-custom-dates><svg class="ico"><use href="#i-calendar"/></svg>Custom dates</button><button class="plan-choose" type="button" data-plan>Choose</button></div>'
-  );
-}
+heroBody = heroBody.replace(
+  /<button class="plan-choose" type="button" data-plan>Choose<\/button>/g,
+  '<div class="plan-actions"><button class="plan-custom-dates" type="button" data-custom-dates><svg class="ico"><use href="#i-calendar"/></svg>Custom dates</button><button class="plan-choose" type="button" data-plan>Choose</button></div>'
+);
+heroBody = heroBody.replace(
+  '<button type="button" class="custom-dates-btn" id="customDatesBtn"><svg class="ico"><use href="#i-calendar"/></svg> Custom dates</button>',
+  ''
+);
 heroBody += contactQrModal;
 
 function initializePlanCustomDates() {
-  const modal = document.getElementById("plansModal");
-  if (!modal) return;
-  modal.addEventListener("click", (event) => {
+  document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-custom-dates]");
     if (!button) return;
     window.selectedNights = null;
-    modal.setAttribute("hidden", "");
+    const modal = document.getElementById("plansModal");
+    if (modal && !modal.hasAttribute("hidden")) modal.setAttribute("hidden", "");
     if (typeof window.openDrawer === "function") window.openDrawer();
     setTimeout(() => {
       const trigger = document.getElementById("checkinTrigger");

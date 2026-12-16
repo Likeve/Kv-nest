@@ -141,9 +141,6 @@
 #booking .sec05-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
 #booking .sec05-eyebrow{font-family:'DM Mono',ui-monospace,SFMono-Regular,monospace;font-size:14px;line-height:22px;letter-spacing:0;color:#5a2924;text-transform:none;margin-bottom:16px}
 #booking .sec05-title{margin:0;font-family:'Bodoni 72','Libre Bodoni',Georgia,serif;font-weight:700;font-size:40px;line-height:48px;letter-spacing:0;color:#5a2924}
-#booking .custom-dates-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 16px;border:1px solid #e6e2d8;border-radius:16px;background:#fff;color:#615842;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;cursor:pointer;transition:background .15s}
-#booking .custom-dates-btn:hover{background:#f3f1ec}
-#booking .custom-dates-btn .ico{width:24px;height:24px}
 .plans{gap:24px}
 .plan{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid #d8ccbb;border-radius:24px;background:#fff;min-height:544px}
 .plan-choose{margin-top:auto;width:100%;padding:13px 24px;border:0;border-radius:16px;background:#825d33;color:#fff;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;cursor:pointer;transition:background .15s}
@@ -324,7 +321,7 @@ body:has(.mobile-nav.open) .dm-float{display:none}
 .plan.featured .plan-list li.plan-lead .ico{color:#fff}
 .plan-actions{display:flex;align-items:stretch;gap:10px;margin-top:auto}
 .plan-actions .plan-choose{margin-top:0;flex:1 1 0;min-width:0;width:auto}
-.plan-custom-dates{display:none;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;height:48px;padding:0 16px;border:1px solid #e6e2d8;border-radius:16px;background:#fff;color:#615842;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background .15s}
+.plan-custom-dates{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;height:48px;padding:0 16px;border:1px solid #e6e2d8;border-radius:16px;background:#fff;color:#615842;font-family:Manrope,sans-serif;font-size:14px;font-weight:700;line-height:22px;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background .15s}
 .plan-custom-dates .ico{width:20px;height:20px;flex:none}
 .plan-custom-dates:hover{background:#f3f1ec}
 .plan.featured .plan-custom-dates{border-color:#ffffff66;background:transparent;color:#fff}
@@ -458,7 +455,7 @@ body:has(.mobile-nav.open) .dm-float{display:none}
   .plans-modal-dialog{width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   .plan-actions{gap:8px}
   .plan-actions .plan-choose{padding:0 12px}
-  .plan-custom-dates{display:inline-flex;padding:0 12px}
+  .plan-custom-dates{padding:0 12px}
   .custom-modal{align-items:flex-end;justify-content:stretch;padding:0}
   .custom-modal-dialog{width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   .qr-modal{align-items:flex-end;justify-content:stretch;padding:0}
