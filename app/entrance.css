@@ -157,6 +157,40 @@
     opacity: 1;
     visibility: visible;
   }
+
+  #kv-nest #heroMain .hero-fade-layer > img.hero-fade {
+    transition: opacity .7s ease, transform 1.2s cubic-bezier(.2, .8, .2, 1);
+  }
+}
+
+#kv-nest #heroMain > .hero-fade-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: var(--image-radius, var(--radius, 16px));
+}
+
+#kv-nest #heroMain .hero-fade-layer > img.hero-fade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+#kv-nest #heroMain .hero-fade-layer > img.hero-fade.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kv-nest #heroMain .hero-fade-layer > img.hero-fade {
+    transition: none;
+  }
 }
 
 /* Individual transform properties preserve gallery navigation centering,

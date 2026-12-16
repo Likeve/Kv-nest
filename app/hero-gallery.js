@@ -1,9 +1,9 @@
 export const heroPhotos = [
   ["Living room", "livingroom"],
+  ["Living room 2", "livingroom2"],
   ["Bedroom", "Bedroom"],
   ["Bathroom", "Bathroom"],
   ["Balcony", "Balcony"],
-  ["Living room 2", "livingroom2"],
 ].map(([name, file]) => ({
   name,
   src: `/images/housing%20pics/${file}.png`,
