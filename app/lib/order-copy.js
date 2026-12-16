@@ -293,8 +293,35 @@ const COPY = {
 
 const ZERO_DECIMAL = new Set(["jpy", "krw", "vnd"]);
 
+const OPTIONAL = {
+  en: "Optional",
+  "zh-CN": "选填",
+  "zh-TW": "選填",
+  ja: "任意",
+  ko: "선택",
+  th: "ไม่บังคับ",
+  ms: "Pilihan",
+  vi: "Tùy chọn",
+  es: "Opcional",
+  fr: "Facultatif",
+};
+
+const REQUIRED = {
+  en: "Required",
+  "zh-CN": "必填",
+  "zh-TW": "必填",
+  ja: "必須",
+  ko: "필수",
+  th: "จำเป็น",
+  ms: "Wajib",
+  vi: "Bắt buộc",
+  es: "Obligatorio",
+  fr: "Obligatoire",
+};
+
 export function localizedCopy(language) {
-  return Object.hasOwn(COPY, language) ? COPY[language] : COPY.en;
+  const key = Object.hasOwn(COPY, language) ? language : "en";
+  return { ...COPY[key], optional: OPTIONAL[key], required: REQUIRED[key] };
 }
 
 export function formatMoney(amount, currency, language) {

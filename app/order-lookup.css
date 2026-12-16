@@ -13,6 +13,8 @@
 .order-lookup-intro{margin:13px 0 24px;color:#746b60;font-size:14px;line-height:1.55}
 .order-lookup-form{display:grid;gap:9px}
 .order-lookup-label{margin-top:7px;color:#32261a;font-size:13px;font-weight:650}
+.order-lookup-required{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#eee5da;color:#825d33;font-size:11px;font-weight:700;line-height:1.4;vertical-align:1px}
+.order-lookup-optional{margin-left:4px;color:#958c80;font-size:11px;font-weight:600}
 .order-lookup-input{width:100%;min-height:48px;padding:11px 13px;border:1px solid #dcd3c7;border-radius:11px;background:#fffefa;color:#171715;font-size:15px}
 .order-lookup-input::placeholder{color:#958c80;font-size:13px}
 .order-lookup-submit{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:10px 18px;border:0;border-radius:12px;background:#825d33;color:#fff;font-size:14px;font-weight:700;transition:background .15s}
@@ -33,4 +35,5 @@
 .order-lookup-details dd{margin:2px 0 0;color:#171715;font-size:13px;font-weight:650;overflow-wrap:anywhere}
 .order-lookup-detail-link{display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:14px;padding:8px 14px;border-radius:10px;background:#825d33;color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s}
 .order-lookup-detail-link:hover{background:#6f4e2a}
-@media(max-width:600px){.order-lookup-panel{padding-top:28px}.order-lookup-details{gap:12px}.mobile .mobile-search{flex:none}}
+@media(max-width:600px){.order-lookup-panel{padding-top:28px}.order-lookup-details{gap:12px}.mobile-nav-search .mobile-search{flex:none}}
+@media(max-width:760px){.order-lookup-dialog{width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:20px 20px 0 0}.order-lookup-panel{padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.order-lookup-close{top:16px;right:16px}.order-lookup-eyebrow{margin-right:52px}}

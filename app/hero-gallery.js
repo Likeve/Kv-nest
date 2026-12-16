@@ -7,12 +7,12 @@ export const heroPhotos = [
 ].map(([name, file]) => ({
   name,
   src: `/images/housing%20pics/${file}.png`,
-  thumb: `/images/hero/${file}-thumb.webp`,
+  thumb: `/images/housing%20pics/${file}.png`,
   desc: "Property photo",
   real: true,
 }));
 
-export const heroCover = "/images/hero/livingroom-cover.webp";
+export const heroCover = heroPhotos[0].src;
 
 // The three repeated images keep four thumbnails in view at the end of the carousel.
 export const heroThumbnails = [...heroPhotos, ...heroPhotos.slice(0, 3)].map((photo, index) => `

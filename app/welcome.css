@@ -91,6 +91,7 @@
   #kv-nest .welcome-media{aspect-ratio:6 / 7;max-height:480px}
   #kv-nest .welcome-eyebrow{margin-bottom:20px}
   #kv-nest .welcome-copy h2{font-size:32px;line-height:40px;margin-bottom:24px}
+  #kv-nest .welcome-copy .welcome-media{margin:0 0 24px}
 }
 
 @media(prefers-reduced-motion:reduce){

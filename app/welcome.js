@@ -27,6 +27,21 @@ export function initializeWelcome(root) {
   const track = waterfall?.querySelector(".welcome-photo-track");
   const photoSet = track?.firstElementChild;
   if (!photoSet) return;
+
+  const grid = root.querySelector(".welcome-grid");
+  const title = root.querySelector("#welcome-title");
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+  const placeMedia = () => {
+    if (!media || !grid || !title) return;
+    if (mobileQuery.matches) {
+      if (title.nextElementSibling !== media) title.insertAdjacentElement("afterend", media);
+    } else if (media.parentElement !== grid) {
+      grid.insertBefore(media, grid.querySelector(".welcome-copy"));
+    }
+  };
+  placeMedia();
+  mobileQuery.addEventListener?.("change", placeMedia);
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const pauseInput = media.querySelector(".welcome-motion input");

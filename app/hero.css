@@ -24,12 +24,11 @@
 #kv-nest .thumb.active{box-shadow:none}#kv-nest .thumb.active::after{content:"";position:absolute;inset:0;border:2px solid #825d33;border-radius:inherit;pointer-events:none;z-index:2}
 #kv-nest .thumb span{display:none}
 @media(max-width:1000px){#kv-nest .hero-copy h1{font-size:36px}#kv-nest .navlinks{gap:12px}#kv-nest .hero,#kv-nest .hero-grid{min-height:640px}}
-@media(max-width:760px){#kv-nest .nav{padding:18px 20px}#kv-nest .hero{min-height:0}#kv-nest .hero-grid{width:calc(100% - 40px);grid-template-columns:1fr;min-height:0;padding:36px 0 48px;gap:32px}#kv-nest .hero-copy h1{font-size:clamp(30px,7vw,42px)}#kv-nest .hero-mantra{margin-bottom:20px}#kv-nest .hero-copy p{font-size:14px;margin-top:20px}#kv-nest .thumbs-track{gap:12px}#kv-nest .thumb{border-radius:8px}}
+@media(max-width:760px){#kv-nest .nav{padding:18px 20px}#kv-nest .hero{min-height:0}#kv-nest .hero-grid{width:calc(100% - 40px);grid-template-columns:1fr;min-height:0;padding:36px 0 48px;gap:32px}#kv-nest .hero-gallery{order:-1}#kv-nest .hero-cta{display:none}#kv-nest .hero-copy h1{font-size:clamp(30px,7vw,42px);line-height:1.2}#kv-nest .hero-mantra{margin-bottom:20px}#kv-nest .hero-copy p{font-size:14px;margin-top:20px}#kv-nest .thumbs-track{gap:12px}#kv-nest .thumb{border-radius:8px}}
 
-/* Leave room for the language switch and both mobile navigation controls. */
+/* Compact mobile bar: only the logo and the menu toggle remain in the header. */
 @media(max-width:520px){
   #kv-nest .nav{gap:8px;padding-inline:16px}
-  #kv-nest .nav .lang-btn{padding-inline:4px}
-  #kv-nest .mobile .nav-book{gap:4px;padding-inline:12px;font-size:12px}
+  #kv-nest .mobile .lang-btn{padding-inline:4px}
   #kv-nest .mobile .btn{padding:10px}
 }

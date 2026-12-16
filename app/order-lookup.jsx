@@ -50,6 +50,8 @@ export function OrderLookup() {
       if (!trigger) return;
       event.preventDefault();
       event.stopImmediatePropagation();
+      document.getElementById("mobileNav")?.classList.remove("open");
+      document.getElementById("menu")?.setAttribute("aria-expanded", "false");
       setError("");
       setOrders([]);
       if (!dialogRef.current?.open) dialogRef.current?.showModal();
@@ -117,7 +119,7 @@ export function OrderLookup() {
         <p className="order-lookup-intro">{copy.intro}</p>
 
         <form className="order-lookup-form" onSubmit={submitLookup}>
-          <label className="order-lookup-label" htmlFor="order-lookup-email">{copy.paymentEmail}</label>
+          <label className="order-lookup-label" htmlFor="order-lookup-email">{copy.paymentEmail} <span className="order-lookup-required">{copy.required}</span></label>
           <input
             id="order-lookup-email"
             className="order-lookup-input"
@@ -129,7 +131,7 @@ export function OrderLookup() {
             value={email}
             onChange={(event) => { setEmail(event.target.value); setOrders([]); setError(""); }}
           />
-          <label className="order-lookup-label" htmlFor="order-lookup-guest-name">{copy.guestName}</label>
+          <label className="order-lookup-label" htmlFor="order-lookup-guest-name">{copy.guestName} <span className="order-lookup-required">{copy.required}</span></label>
           <input
             id="order-lookup-guest-name"
             className="order-lookup-input"
@@ -140,7 +142,7 @@ export function OrderLookup() {
             value={primaryGuestName}
             onChange={(event) => { setPrimaryGuestName(event.target.value); setOrders([]); setError(""); }}
           />
-          <label className="order-lookup-label" htmlFor="order-lookup-number">{copy.orderNumber}</label>
+          <label className="order-lookup-label" htmlFor="order-lookup-number">{copy.orderNumber} <span className="order-lookup-optional">{copy.optional}</span></label>
           <input
             id="order-lookup-number"
             className="order-lookup-input"

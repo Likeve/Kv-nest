@@ -73,6 +73,124 @@ function initializeContactQr() {
   });
 }
 
+function initializeMapProvider() {
+  let locale = "";
+  try {
+    locale = decodeURIComponent(window.location.pathname.split("/")[1] || "");
+  } catch {
+    locale = "";
+  }
+  if (locale !== "zh-CN" && locale !== "zh-TW") return;
+  const map = document.querySelector("#kv-nest .map");
+  const tabs = map?.querySelector(".map-tabs");
+  const panes = map?.querySelector(".map-panes");
+  if (!tabs || !panes) return;
+
+  const labels = locale === "zh-TW"
+    ? { amap: "高德地圖", google: "谷歌地圖" }
+    : { amap: "高德地图", google: "谷歌地图" };
+  const order = ["amap", "google"];
+
+  for (const name of order) {
+    const tab = tabs.querySelector(`[data-map="${name}"]`);
+    const pane = panes.querySelector(`[data-map-pane="${name}"]`);
+    if (tab) {
+      tab.textContent = labels[name];
+      tabs.appendChild(tab);
+    }
+    if (pane) panes.appendChild(pane);
+  }
+
+  const first = order[0];
+  tabs.querySelectorAll(".map-tab").forEach((tab) => {
+    const active = tab.dataset.map === first;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+  panes.querySelectorAll(".map-pane").forEach((pane) => {
+    pane.classList.toggle("active", pane.dataset.mapPane === first);
+  });
+}
+
+function initializeDraggableContact() {
+  const float = document.querySelector(".dm-float");
+  const fab = document.getElementById("dmFab");
+  if (!float || !fab) return;
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+  const pad = 8;
+  let drag = null;
+  let suppressClick = false;
+
+  const place = (left, top) => {
+    const rect = float.getBoundingClientRect();
+    const nextLeft = Math.min(Math.max(left, pad), Math.max(pad, window.innerWidth - rect.width - pad));
+    const nextTop = Math.min(Math.max(top, pad), Math.max(pad, window.innerHeight - rect.height - pad));
+    float.style.left = `${nextLeft}px`;
+    float.style.top = `${nextTop}px`;
+    float.style.right = "auto";
+    float.style.bottom = "auto";
+    float.classList.toggle("dm-below", nextTop < 190);
+    float.classList.toggle("dm-left", nextLeft + rect.width < 200);
+  };
+
+  const reset = () => {
+    float.style.left = "";
+    float.style.top = "";
+    float.style.right = "";
+    float.style.bottom = "";
+    float.classList.remove("dm-below", "dm-left", "dm-dragging");
+  };
+
+  fab.addEventListener("pointerdown", (event) => {
+    if (!mobileQuery.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
+    const rect = float.getBoundingClientRect();
+    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top, moved: false };
+    try { fab.setPointerCapture?.(event.pointerId); } catch {}
+  });
+
+  fab.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      float.classList.add("dm-dragging");
+    }
+    event.preventDefault();
+    place(drag.left + dx, drag.top + dy);
+  });
+
+  const endDrag = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const moved = drag.moved;
+    drag = null;
+    float.classList.remove("dm-dragging");
+    if (moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+  };
+  fab.addEventListener("pointerup", endDrag);
+  fab.addEventListener("pointercancel", endDrag);
+
+  float.addEventListener("click", (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
+  mobileQuery.addEventListener?.("change", () => {
+    if (!mobileQuery.matches) reset();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!mobileQuery.matches || !float.style.left) return;
+    place(parseFloat(float.style.left), parseFloat(float.style.top));
+  });
+}
+
 let heroBody = content.body
   .replace('<div class="main-photo" id="heroMain">', '<div class="main-photo" id="heroMain" data-rf>')
   .replace(`<img id="heroImg" src="${heroPhotos[0].src}"`, `<img id="heroImg" data-rf-img fetchpriority="high" src="${heroCover}"`)
@@ -83,14 +201,39 @@ let heroBody = content.body
   .replace('A cozy place of your own.', 'A <span class="hero-title-accent">Cozy place</span> of your own.')
   .replace('A private, work-ready apartment in Chengdu for <strong>remote workers, creators and digital nomads</strong>. Stay for weeks or months — and experience Chengdu\'s authentic local life at your own pace.', 'This is a private apartment located in Chengdu, China, suitable for <strong>Remote workers, Freelancers and Digital nomads</strong> to stay in Chengdu for a few weeks or days. Experience the authentic local life in Chengdu.')
   .replace(/<span class="expand">.*?<\/span>/, `<span class="expand"><svg class="photo-grid-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${[3,8,13].flatMap(y => [3,8,13].map(x => `<circle cx="${x}" cy="${y}" r="1.5"/>`)).join('')}</svg><span>All photo</span></span>`)
-  .replace('<div class="mobile"><a class="nav-book" href="#booking">', '<div class="mobile"><a class="nav-check mobile-search" id="navCheckMobile" href="#booking" aria-label="Check my stay"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></a><a class="nav-book" href="#booking">')
+  .replace('<div class="mobile"><a class="nav-book" href="#booking">Book Now <svg class="ico"><use href="#i-arrow"></use></svg></a>', '<div class="mobile">')
+  .replace('<nav class="mobile-nav" id="mobileNav"><a href="#apartment">Facilities</a>', '<nav class="mobile-nav" id="mobileNav"><div class="mobile-nav-search"><a class="nav-check mobile-search" id="navCheckMobile" href="#booking" aria-label="Check my stay"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Check my stay</span></a></div><a href="#apartment">Facilities</a>')
+  .replace('<a href="#host">About me</a></nav></header>', '<a href="#host">About me</a><div class="mobile-nav-actions"><a class="nav-book" href="#booking">Book Now <svg class="ico"><use href="#i-arrow"></use></svg></a></div></nav></header>')
   .replace(/<div class="datepicker-grid" id="(dp|co)Grid"><\/div>/g, '<div class="datepicker-grid" id="$1Grid"></div><p class="datepicker-note">Minimum 3 nights. The nightly rate adjusts with your length of stay.</p>');
 
 heroBody = heroBody.replace(
   '<form id="bookingForm"><div class="fields">',
   '<form id="bookingForm"><div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div class="fields">'
 );
+const plansModalAt = heroBody.indexOf('<div class="plans-modal" id="plansModal"');
+if (plansModalAt !== -1) {
+  heroBody = heroBody.slice(0, plansModalAt) + heroBody.slice(plansModalAt).replace(
+    /<button class="plan-choose" type="button" data-plan>Choose<\/button>/g,
+    '<div class="plan-actions"><button class="plan-custom-dates" type="button" data-custom-dates><svg class="ico"><use href="#i-calendar"/></svg>Custom dates</button><button class="plan-choose" type="button" data-plan>Choose</button></div>'
+  );
+}
 heroBody += contactQrModal;
+
+function initializePlanCustomDates() {
+  const modal = document.getElementById("plansModal");
+  if (!modal) return;
+  modal.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-custom-dates]");
+    if (!button) return;
+    window.selectedNights = null;
+    modal.setAttribute("hidden", "");
+    if (typeof window.openDrawer === "function") window.openDrawer();
+    setTimeout(() => {
+      const trigger = document.getElementById("checkinTrigger");
+      if (trigger) trigger.click();
+    }, 420);
+  });
+}
 
 export default function HomePage() {
   const root = useRef(null);
@@ -164,6 +307,11 @@ export default function HomePage() {
             .replace(
               "menu.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick=function(){ setLanguage(b.dataset.lang, true); menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }; });",
               "menu.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick=function(){ var l=b.dataset.lang; try{ localStorage.setItem('kvnest-lang', l); }catch(e){} menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); if(l!==PATH_LOCALE) window.location.assign(l==='en' ? '/' : '/'+l); }; });",
+            )
+            // On mobile the language switch sits in the header, left of the menu toggle.
+            .replace(
+              "logo.insertAdjacentElement('afterend', wrap);",
+              "var mobileQuery=window.matchMedia('(max-width:760px)'); function placeLang(){ var menuBtn=document.getElementById('menu'); if(mobileQuery.matches&&menuBtn&&menuBtn.parentElement){ menuBtn.parentElement.insertBefore(wrap, menuBtn); } else { logo.insertAdjacentElement('afterend', wrap); } } placeLang(); if(mobileQuery.addEventListener) mobileQuery.addEventListener('change', placeLang); else if(mobileQuery.addListener) mobileQuery.addListener(placeLang);",
             );
         }
         const el = document.createElement("script");
@@ -267,8 +415,11 @@ export default function HomePage() {
         window.__applyLang = function() { reapply(); applyAllAttributes(); applyDateLanguage(document.documentElement.lang); applyStayLine(document.documentElement.lang || 'en'); };
       })();`;
       document.body.appendChild(localeCopy);
+      initializeMapProvider();
       initializeApartmentTabs();
       initializeContactQr();
+      initializePlanCustomDates();
+      initializeDraggableContact();
       initializeWelcome(root.current);
       initializeSmoothScroll();
     }
