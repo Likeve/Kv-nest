@@ -5,8 +5,10 @@ import "./welcome.css";
 import "./apartment.css";
 import "./entrance.css";
 import GoogleAnalytics from "./google-analytics";
+import { SITE_URL } from "./locales";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Kv’s nest | A little place in Chengdu",
   description: "A private, work-ready and creator-friendly apartment in Chengdu for remote workers, freelancers, digital nomads, content creators and influencers. Live. Work. Create. Explore. Discover affordable daily living and local culture in Chengdu. VPN-capable Wi-Fi, creative and lifestyle gear rentals. Standalone local guide and hospital visit assistance are available without an apartment booking.",
   verification: process.env.GOOGLE_SITE_VERIFICATION

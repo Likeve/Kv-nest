@@ -111,6 +111,7 @@ export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [channel, contactOpen]);
 
+  const homeHref = locale === "en" ? "/" : `/${locale}`;
   const days = order ? getDaysUntil(order.checkin, order.customerTimeZone || "UTC") : 0;
   const welcomeTitle = locale.startsWith("zh")
     ? (days === 0 ? t.today : `${days}天后，我在成都欢迎你的到来`)
@@ -118,9 +119,9 @@ export default function OrderConfirmation({ sessionId, orderNumber = "" }) {
 
   return (
     <main className="order-page">
-      <header className="order-page-header"><a href="/" className="order-brand">KV’s nest</a><span>CHENGDU · CHINA</span></header>
+      <header className="order-page-header"><a href={homeHref} className="order-brand">KV’s nest</a><span>CHENGDU · CHINA</span></header>
       {!order && !error ? <p className="order-state">{t.loading}</p> : null}
-      {error ? <section className="order-state order-error"><h1>Order unavailable</h1><p>{t.failed}</p><a href="/">Return to Kv’s nest</a></section> : null}
+      {error ? <section className="order-state order-error"><h1>Order unavailable</h1><p>{t.failed}</p><a href={homeHref}>Return to Kv’s nest</a></section> : null}
       {order ? <section className="order-detail-card">
         <p className="order-eyebrow">YOUR STAY IN CHENGDU</p>
         <div className="order-detail-top"><div><h1>{t.detail}</h1><p>{order.primaryGuestName ? `${order.primaryGuestName} · ` : ""}{order.orderNumber}</p></div><span className={`order-status ${order.paymentStatus === "paid" ? "is-paid" : ""}`}>{labels.statuses[order.paymentStatus]}</span></div>
