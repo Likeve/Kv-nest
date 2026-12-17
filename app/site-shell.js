@@ -1,3 +1,4 @@
+import "./fonts.css";
 import "./globals.css";
 import "./hero.css";
 import "./content-width.css";
@@ -45,9 +46,9 @@ export function SiteShell({ lang = "en", children }) {
   return (
     <html lang={lang}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Libre+Bodoni:ital,wght@0,400;0,700;1,400&family=BM+Jua&display=swap" rel="stylesheet" />
+        <link rel="preload" href="/fonts/bm-jua-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         {children}

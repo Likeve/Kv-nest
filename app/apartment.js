@@ -3,10 +3,10 @@ const facilities = [
   ['Facilities customizable','Icons-4.svg'],['Bilingual service','Frame 75.svg'],['Self-check-in','Icons-7.svg'],['Long term stays allowed','Icons-3.svg'],
   ['Balcony','Icons-2.svg'],['Ergonomic desk & chair','Frame 81.svg'],['Smart Washer','Icons-1.svg'],['Vacuum cleaner','Frame 82.svg'],['Open kitchen','Icons.svg'],
   ['Air-conditioning','air-conditioning.svg'],['Open kitchen','open-kitchen.svg'],['Balcony','balcony.svg'],['Smart doorbell','smart-doorbell.svg'],
-  ['High-chairs','high-chairs.png'],['Ergonomic desk & chair','ergonomic-desk-chair.png'],['Sofa','sofa.png'],['Coffee table','coffee-table.png'],
-  ['Refrigerator','refrigerator.png'],['Microwave','microwave.png'],['Rice cooker','rice-cooker.png'],['Kitchen hood','kitchen-hood.png'],['Electric cooktop','electric-cooktop.png'],
-  ['Wardrobe','wardrobe.png'],['Bedside table','bedside-table.png'],['Smart Washer','smart-washer.png'],['Vacuum cleaner','vacuum-cleaner.png'],['Drying rack','drying-rack.png'],
-  ['Western-style toilet','western-toilet.png'],['Shower','shower.png'],['Hair-dryer','hair-dryer.png'],['Toiletries','toiletries.png'],
+  ['High-chairs','high-chairs.webp'],['Ergonomic desk & chair','ergonomic-desk-chair.webp'],['Sofa','sofa.webp'],['Coffee table','coffee-table.webp'],
+  ['Refrigerator','refrigerator.webp'],['Microwave','microwave.webp'],['Rice cooker','rice-cooker.webp'],['Kitchen hood','kitchen-hood.webp'],['Electric cooktop','electric-cooktop.webp'],
+  ['Wardrobe','wardrobe.webp'],['Bedside table','bedside-table.webp'],['Smart Washer','smart-washer.webp'],['Vacuum cleaner','vacuum-cleaner.webp'],['Drying rack','drying-rack.webp'],
+  ['Western-style toilet','western-toilet.webp'],['Shower','shower.webp'],['Hair-dryer','hair-dryer.webp'],['Toiletries','toiletries.webp'],
 ];
 const categories = ['Featured offers','Housing facilities','Living room (Working area)','Bathroom','Kitchen','Bedroom & Balcony'];
 const groups = [[0,1,2,3,4,5,6,7,8,9,10,11,12],[13,14,15,16],[17,18,19,20],[31,32,33,34],[21,22,23,24,25],[26,27,28,29,30]];

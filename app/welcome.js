@@ -1,16 +1,16 @@
 const photoColumns = [
   [
-    ['welcome-langli.jpg', 'Langli lifestyle district in Chengdu at night', '3 / 4'],
-    ['IMG_4680.JPG', 'Modern towers beyond a neighborhood park', '6 / 5'],
-    ['IMG_4682.JPG', 'An illuminated pagoda above a Chengdu avenue', '4 / 5'],
-    ['IMG_4677.JPG', 'A shopping center at a busy Chengdu intersection', '1 / 1'],
-    ['IMG_4634.JPG', 'A tree-lined street near Langli', '4 / 5'],
+    ['welcome-langli.webp', 'Langli lifestyle district in Chengdu at night', '3 / 4'],
+    ['IMG_4680.webp', 'Modern towers beyond a neighborhood park', '6 / 5'],
+    ['IMG_4682.webp', 'An illuminated pagoda above a Chengdu avenue', '4 / 5'],
+    ['IMG_4677.webp', 'A shopping center at a busy Chengdu intersection', '1 / 1'],
+    ['IMG_4634.webp', 'A tree-lined street near Langli', '4 / 5'],
   ],
   [
-    ['IMG_4679.JPG', 'Glass towers against a bright blue sky', '5 / 4'],
-    ['IMG_4681.JPG', 'A golden pagoda at dusk', '5 / 9'],
-    ['IMG_4684.JPG', 'High-rise buildings along a Chengdu street', '4 / 5'],
-    ['IMG_4678.JPG', 'A Chengdu shopping street at twilight', '3 / 5'],
+    ['IMG_4679.webp', 'Glass towers against a bright blue sky', '5 / 4'],
+    ['IMG_4681.webp', 'A golden pagoda at dusk', '5 / 9'],
+    ['IMG_4684.webp', 'High-rise buildings along a Chengdu street', '4 / 5'],
+    ['IMG_4678.webp', 'A Chengdu shopping street at twilight', '3 / 5'],
   ],
 ];
 

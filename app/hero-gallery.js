@@ -6,8 +6,8 @@ export const heroPhotos = [
   ["Balcony", "Balcony"],
 ].map(([name, file]) => ({
   name,
-  src: `/images/housing%20pics/${file}.png`,
-  thumb: `/images/housing%20pics/${file}.png`,
+  src: `/images/housing%20pics/${file}.webp`,
+  thumb: `/images/housing%20pics/${file}.webp`,
   desc: "Property photo",
   real: true,
 }));
