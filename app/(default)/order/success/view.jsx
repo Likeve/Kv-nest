@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { localizedCopy, formatMoney } from "../../lib/order-copy";
-import { bookingMessages } from "../../lib/booking-messages";
+import { localizedCopy, formatMoney } from "../../../lib/order-copy";
+import { bookingMessages } from "../../../lib/booking-messages";
 
 const translations = {
   en: { detail: "Order details", contact: "Contact KV", order: "Order number", payment: "Payment", reservation: "Reservation", checkin: "Check-in", checkout: "Check-out", guests: "Guests", nights: "Nights", total: "Total", paid: "Paid", processing: "Processing", awaiting: "Awaiting host confirmation", loading: "Loading your order…", failed: "We couldn’t load this order. Please use the link from your Stripe receipt or contact KV.", close: "Close", chat: "Chat with KV", wechat: "WeChat", whatsapp: "WhatsApp", email: "Email", today: "Your Chengdu stay starts today — welcome!", subtitle: "Your payment is confirmed. Your order details are ready below.", back: "Back" },

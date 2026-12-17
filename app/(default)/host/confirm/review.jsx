@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatMoney } from "../../lib/order-copy";
+import { formatMoney } from "../../../lib/order-copy";
 
 async function requestReview(action, signal) {
   const response = await fetch("/api/host-confirmation", {

@@ -1,4 +1,4 @@
-const faqEnglish = [
+export const faqEnglish = [
   "Do I need to book the apartment to request local services?",
   "No. Private local guide and hospital visit assistance are available as standalone service inquiries, even if you stay at another hotel or apartment. Apartment guests can also add these services to their stay inquiry.",
   "Is this an entire private apartment?",

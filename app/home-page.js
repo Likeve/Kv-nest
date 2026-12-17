@@ -2,36 +2,18 @@
 
 import { useLayoutEffect, useRef } from "react";
 import content from "./content.json";
-import { heroCover, heroPhotos, heroThumbnails } from "./hero-gallery";
-import { welcomeMarkup, initializeWelcome } from "./welcome";
-import { apartmentMarkup, initializeApartmentTabs } from "./apartment";
+import { heroCover, heroPhotos } from "./hero-gallery";
+import { initializeWelcome } from "./welcome";
+import { initializeApartmentTabs } from "./apartment";
 import { initializeEntrance } from "./entrance";
 import { initializeSmoothScroll } from "./smooth-scroll";
 import { curatedTranslations, stayLineTranslations } from "./localization";
+import { buildHomeBody } from "./home-body";
 import { BookingTerms } from "./booking-terms/BookingTerms";
 import { OrderLookup } from "./order-lookup";
 import "./order-lookup.css";
 
 let initialized = false;
-
-const contactQrModal = `
-<div class="qr-modal" id="qrModal" hidden>
-  <div class="qr-modal-backdrop" id="qrBackdrop"></div>
-  <div class="qr-modal-dialog" role="dialog" aria-modal="true" aria-label="Contact me">
-    <button type="button" class="qr-modal-close" id="qrClose" aria-label="Close">×</button>
-    <p class="eyebrow">Contact me</p>
-    <div class="qr-modal-panel" data-qr-panel="wechat">
-      <h2>WeChat</h2>
-      <p class="qr-modal-desc">Scan the QR code to connect with me on WeChat.</p>
-      <div class="qr-modal-code"><img src="/images/KV_WeChat_QR%201.svg" alt="WeChat QR code" loading="lazy"></div>
-    </div>
-    <div class="qr-modal-panel" data-qr-panel="whatsapp" hidden>
-      <h2>WhatsApp</h2>
-      <p class="qr-modal-desc">Scan the QR code to connect with me on WhatsApp.</p>
-      <div class="qr-modal-code"><img src="/images/KV_WhatsApp_QR%201.svg" alt="WhatsApp QR code" loading="lazy"></div>
-    </div>
-  </div>
-</div>`;
 
 function initializeContactQr() {
   const modal = document.getElementById("qrModal");
@@ -206,39 +188,6 @@ function initializeDraggableContact() {
   });
 }
 
-let heroBody = content.body
-  .replace('<div class="main-photo" id="heroMain">', '<div class="main-photo" id="heroMain" data-rf>')
-  .replace(`<img id="heroImg" src="${heroPhotos[0].src}"`, `<img id="heroImg" data-rf-img fetchpriority="high" src="${heroCover}"`)
-  .replace('<div class="thumbs-track" id="thumbsTrack"></div>', `<div class="thumbs-track" id="thumbsTrack">${heroThumbnails}</div>`)
-  .replace(/<section id="apartment"[\s\S]*?<\/section>/, apartmentMarkup)
-  .replace(/<section class="section"><div class="wrap intro">[\s\S]*?<\/section>/, welcomeMarkup)
-  .replace(/<div class="hero-mantra"[^>]*>.*?<\/div>/, '<div class="hero-mantra reveal-fade"><span class="dot"></span> Chengdu, China</div>')
-  .replace('A cozy place of your own.', 'A <span class="hero-title-accent">Cozy place</span> of your own.')
-  .replace('A private, work-ready apartment in Chengdu for <strong>remote workers, creators and digital nomads</strong>. Stay for weeks or months — and experience Chengdu\'s authentic local life at your own pace.', 'This is a private apartment located in Chengdu, China, suitable for <strong>Remote workers, Freelancers and Digital nomads</strong> to stay in Chengdu for a few weeks or days. Experience the authentic local life in Chengdu.')
-  .replace(/<span class="expand">.*?<\/span>/, `<span class="expand"><svg class="photo-grid-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${[3,8,13].flatMap(y => [3,8,13].map(x => `<circle cx="${x}" cy="${y}" r="1.5"/>`)).join('')}</svg><span>All photo</span></span>`)
-  .replace('<div class="mobile"><a class="nav-book" href="#booking">Book Now <svg class="ico"><use href="#i-arrow"></use></svg></a>', '<div class="mobile">')
-  .replace('<nav class="mobile-nav" id="mobileNav"><a href="#apartment">Facilities</a>', '<nav class="mobile-nav" id="mobileNav"><div class="mobile-nav-search"><a class="nav-check mobile-search" id="navCheckMobile" href="#booking" aria-label="Check my stay"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Check my stay</span></a></div><a href="#apartment">Facilities</a>')
-  .replace('<a href="#host">About me</a></nav></header>', '<a href="#host">About me</a><div class="mobile-nav-actions"><a class="nav-book" href="#booking">Book Now <svg class="ico"><use href="#i-arrow"></use></svg></a></div></nav></header>')
-  .replace(/<div class="datepicker-grid" id="(dp|co)Grid"><\/div>/g, '<div class="datepicker-grid" id="$1Grid"></div><p class="datepicker-note">Minimum 3 nights. The nightly rate adjusts with your length of stay.</p>');
-
-heroBody = heroBody.replace(
-  '<form id="bookingForm"><div class="fields">',
-  '<form id="bookingForm"><div class="fields booking-contact-fields"><label class="field"><span class="field-label">Primary guest name</span><input id="primaryGuestName" name="primaryGuestName" type="text" autocomplete="name" maxlength="100" required placeholder="Full name used for the booking"></label><span class="field-error" id="primaryGuestNameError" aria-live="polite"></span><label class="field"><span class="field-label">Payment email</span><input id="bookingEmail" name="bookingEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></label><span class="field-error" id="bookingEmailError" aria-live="polite"></span></div><div class="fields">'
-);
-heroBody = heroBody.replace(
-  /<button class="plan-choose" type="button" data-plan>Choose<\/button>/g,
-  '<div class="plan-actions"><button class="plan-custom-dates" type="button" data-custom-dates><svg class="ico"><use href="#i-calendar"/></svg>Custom dates</button><button class="plan-choose" type="button" data-plan>Choose</button></div>'
-);
-heroBody = heroBody.replace(
-  '<button type="button" class="custom-dates-btn" id="customDatesBtn"><svg class="ico"><use href="#i-calendar"/></svg> Custom dates</button>',
-  ''
-);
-heroBody = heroBody.replace(
-  'href="mailto:q1b2kbkk@gmail.com?subject=Hello%20KV"',
-  'href="mailto:q1b2kbkk@gmail.com"'
-);
-heroBody += contactQrModal;
-
 function initializePlanCustomDates() {
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.("[data-custom-dates]");
@@ -254,8 +203,9 @@ function initializePlanCustomDates() {
   });
 }
 
-export default function HomePage() {
+export default function HomePage({ locale = "en" }) {
   const root = useRef(null);
+  const heroBody = buildHomeBody(locale);
 
   useLayoutEffect(() => {
     if (!initialized) {
@@ -271,6 +221,12 @@ export default function HomePage() {
         if (src.includes("function showHero(")) {
           const slides = heroPhotos.map(({ src, ...photo }, index) => ({ ...photo, src, displaySrc: index === 0 ? heroCover : src }));
           src = `const photos = ${JSON.stringify(slides)};\n${src}`;
+        }
+        if (src.includes("faqList")) {
+          src = src.replace(
+            "$('#faqList').innerHTML=faqs.map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');",
+            "if(!document.querySelector('#faqList').children.length)$('#faqList').innerHTML=faqs.map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');",
+          );
         }
         if (src.includes("function refreshPrices()")) {
           src = src
