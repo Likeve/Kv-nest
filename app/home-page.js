@@ -66,6 +66,21 @@ function initializeContactQr() {
     });
   });
 
+  const dmOptions = [
+    ["dmWechat", "wechat"],
+    ["dmWhatsapp", "whatsapp"],
+  ];
+  dmOptions.forEach(([id, kind]) => {
+    const option = document.getElementById(id);
+    if (!option) return;
+    option.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.getElementById("dmPop")?.setAttribute("hidden", "");
+      document.getElementById("dmFab")?.setAttribute("aria-expanded", "false");
+      open(kind);
+    });
+  });
+
   closeButton?.addEventListener("click", close);
   backdrop?.addEventListener("click", close);
   document.addEventListener("keydown", (event) => {
@@ -217,6 +232,10 @@ heroBody = heroBody.replace(
 heroBody = heroBody.replace(
   '<button type="button" class="custom-dates-btn" id="customDatesBtn"><svg class="ico"><use href="#i-calendar"/></svg> Custom dates</button>',
   ''
+);
+heroBody = heroBody.replace(
+  'href="mailto:q1b2kbkk@gmail.com?subject=Hello%20KV"',
+  'href="mailto:q1b2kbkk@gmail.com"'
 );
 heroBody += contactQrModal;
 
